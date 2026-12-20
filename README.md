@@ -1,0 +1,2 @@
+# Courtside JLM TEST
+Independent staging site for testing version 1.2 before publication to the production project. Uses a snapshot of the official public league data; no credentials or private data. The separate URL, service worker cache, preferences, calendar UIDs and app icon all use staging identity. Calendar entries are labeled [בדיקה]. No deploy in this repository touches the production site. The production development branch is the authoritative source for future versions; regenerate this staging copy for subsequent releases.
