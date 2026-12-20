@@ -1,8 +1,8 @@
 /* Self-contained public app shell. Never intercept calendar feeds or external requests. */
-const CACHE='courtside-jlm-test-shell-v1.2.3', PREFIX='courtside-jlm-test-shell-';
+const CACHE='courtside-jlm-test-shell-v1.2.4', PREFIX='courtside-jlm-test-shell-';
 const ROOT=new URL('./',self.registration.scope);
 const SHELL=new URL('index.html',ROOT).href;
-const ASSETS=['icon-192.png','icon-512.png','manifest.webmanifest'].map(p=>new URL(p,ROOT).href);
+const ASSETS=['icon-d1-192.png','icon-d1-512.png','icon-d1-maskable-512.png','favicon-d1-32.png','apple-touch-d1-180.png','icon-192.png','icon-512.png','manifest.webmanifest'].map(p=>new URL(p,ROOT).href);
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll([new Request(SHELL,{cache:'reload'}),...ASSETS]);await self.skipWaiting();})());
 });

@@ -73,12 +73,16 @@ def build(out=ROOT/'public'/'index.html',base=PRODUCTION):
                 (navdir/(v['slug']+'-'+code+'.html')).write_text(waze_page(venue,v,base),encoding='utf-8')
                 continue
             (navdir/(v['slug']+'-'+code+'.html')).write_text('<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ניווט – '+label+'</title><meta http-equiv="refresh" content="0; url='+dest+'"><body><p>פותח ניווט אל '+label+'…</p><a href="'+dest+'">אם הניווט לא נפתח, לחצו כאן</a></body></html>',encoding='utf-8')
-    manifest={'id':'./','name':'Courtside JLM TEST','short_name':'Courtside TEST','description':'ליגת הכדורסל למקומות עבודה בירושלים','lang':'he','dir':'rtl','start_url':'./#home','scope':'./','display':'standalone','background_color':'#0c141c','theme_color':'#101820','icons':[{'src':'icon-192.png','sizes':'192x192','type':'image/png','purpose':'any'},{'src':'icon-512.png','sizes':'512x512','type':'image/png','purpose':'any maskable'}]}
+    manifest={'id':'./','name':'Courtside JLM TEST','short_name':'Courtside TEST','description':'ליגת הכדורסל למקומות עבודה בירושלים','lang':'he','dir':'rtl','start_url':'./#home','scope':'./','display':'standalone','background_color':'#0c141c','theme_color':'#101820','icons':[{'src':'icon-d1-192.png','sizes':'192x192','type':'image/png','purpose':'any'},{'src':'icon-d1-512.png','sizes':'512x512','type':'image/png','purpose':'any'},{'src':'icon-d1-maskable-512.png','sizes':'512x512','type':'image/png','purpose':'maskable'}]}
     (out.parent/'manifest.webmanifest').write_text(json.dumps(manifest,ensure_ascii=False),encoding='utf-8')
     icons=json.loads((ROOT/'pwa/icons.json').read_text())
+    expected_icons={'icon-d1-192.png','icon-d1-512.png','icon-d1-maskable-512.png','favicon-d1-32.png','apple-touch-d1-180.png'}
+    if set(icons)!=expected_icons:raise ValueError('Invalid or missing icon assets')
     for name,payload in icons.items():
-        if name not in ('icon-192.png','icon-512.png'):raise ValueError('Invalid icon name')
         (out.parent/name).write_bytes(base64.b64decode(payload,validate=True))
+    # Retain old icon URLs for clients still using the previous manifest.
+    for size in (192,512):
+        (out.parent/f'icon-{size}.png').write_bytes((out.parent/f'icon-d1-{size}.png').read_bytes())
     (out.parent/'sw.js').write_text((ROOT/'sw.js').read_text(),encoding='utf-8')
     print('Built',out,'and',len(public['teams']),'calendar feeds')
     return public

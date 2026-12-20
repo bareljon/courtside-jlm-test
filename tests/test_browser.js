@@ -20,6 +20,10 @@ const server=http.createServer((req,res)=>{
    assert((await pg.locator('main h1').innerText()).includes(team));
    const fits=()=>pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
    assert(await fits(),'home overflow '+width);
+   const brand=pg.locator('.brand-logo');await brand.waitFor();
+   await pg.waitForFunction(()=>document.querySelector('.brand-logo')?.naturalWidth===192);
+   assert.equal(await brand.getAttribute('src'),'./icon-d1-192.png');
+   assert.equal(Math.round((await brand.boundingBox()).width),width<=760?30:39);
    if(process.env.SCREENSHOTS){fs.mkdirSync(process.env.SCREENSHOTS,{recursive:true});await pg.screenshot({path:path.join(process.env.SCREENSHOTS,'home-'+width+'.png')})}
    if(pending){
     await pg.locator('.hero [data-calendar]').click();await pg.waitForSelector('dialog[open]');
@@ -59,7 +63,7 @@ const server=http.createServer((req,res)=>{
    await pg.locator('[data-page=standings]').first().click();await pg.waitForSelector('table');await pg.locator('[data-mode=pro]').click();
    assert.equal(await pg.locator('tbody tr').count(),d.teams.length);assert(await fits(),'standings overflow '+width);
    await pg.locator('[data-page=team]').first().click();await pg.waitForSelector('#select-team');
-   await pg.locator('#theme').click();assert.equal(await pg.locator('html').getAttribute('data-theme'),'light');assert(await fits(),'team overflow '+width);
+   await pg.locator('#theme').click();assert.equal(await pg.locator('html').getAttribute('data-theme'),'light');assert(await fits(),'team overflow '+width);assert(await brand.evaluate(el=>el.naturalWidth===192));
    await pg.locator('[data-page=home]').first().click();await pg.waitForSelector('main h1');
    if(process.env.SCREENSHOTS)await pg.screenshot({path:path.join(process.env.SCREENSHOTS,'light-'+width+'.png')});
    assert(!errors.length,errors.join('\n'));
@@ -77,7 +81,7 @@ const server=http.createServer((req,res)=>{
    const manifest=await (await pg.request.get(url+'manifest.webmanifest')).json();assert.equal(manifest.display,'standalone');
    await pg.evaluate(()=>navigator.serviceWorker.ready);
    await pg.reload();await pg.waitForFunction(()=>navigator.serviceWorker.controller!==null);
-   await context.setOffline(true);await pg.reload();await pg.waitForSelector('main h1');assert((await pg.locator('main h1').innerText()).includes(team));await context.setOffline(false);
+   await context.setOffline(true);await pg.reload();await pg.waitForSelector('main h1');assert((await pg.locator('main h1').innerText()).includes(team));await pg.waitForFunction(()=>document.querySelector('.brand-logo')?.naturalWidth===192);await context.setOffline(false);
    await context.close();console.log('PASS real browser '+width+'px, calendar, navigation, responsive screens, manifest, service worker, offline');
   }
  }finally{await browser.close();server.close()}

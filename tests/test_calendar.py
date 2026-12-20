@@ -1,4 +1,4 @@
-import copy,json,re,tempfile,unittest
+import copy,json,re,struct,tempfile,unittest
 from pathlib import Path
 from urllib.parse import unquote
 from html import unescape
@@ -37,6 +37,17 @@ class CalendarTests(unittest.TestCase):
             self.assertNotIn('מקורות הדגמה',html)
             self.assertEqual(len(list((root/'calendar').glob('*.ics'))),len(D['teams']))
             for file in ['manifest.webmanifest','sw.js','icon-192.png','icon-512.png']:self.assertTrue((root/file).exists())
+            manifest=json.loads((root/'manifest.webmanifest').read_text())
+            expected={'icon-d1-192.png':192,'icon-d1-512.png':512,'icon-d1-maskable-512.png':512,'favicon-d1-32.png':32,'apple-touch-d1-180.png':180}
+            for name,size in expected.items():
+                png=(root/name).read_bytes()
+                self.assertEqual(png[:8],b'\x89PNG\r\n\x1a\n')
+                self.assertEqual(struct.unpack('>II',png[16:24]),(size,size))
+                self.assertIn(name,(root/'sw.js').read_text())
+            self.assertEqual({i['src']:i['purpose'] for i in manifest['icons']},{'icon-d1-192.png':'any','icon-d1-512.png':'any','icon-d1-maskable-512.png':'maskable'})
+            self.assertIn('class="brand-logo" src="./icon-d1-192.png"',html)
+            self.assertIn('href="./favicon-d1-32.png"',html)
+            self.assertIn('href="./apple-touch-d1-180.png"',html)
             self.assertEqual(cfg['baseUrl'],'http://localhost:8765/')
             self.assertFalse((root/'config').exists())
             self.assertTrue((root/'calendar'/'mfa.ics').exists())
