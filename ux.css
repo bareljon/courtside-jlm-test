@@ -11,3 +11,57 @@ dialog{padding:0;background:var(--panel);color:var(--text);border:1px solid var(
 
 /* Expand employer artwork containing oversized internal white margins. */
 .crest.has-logo:has(img[style]){padding:4px}.mini-crest:has(img[style]){padding:1px}
+
+/* C1 header: a stable spacer preserves scroll position while the fixed header compacts. */
+:root{--c1-full-bar:132px;--c1-compact-bar:64px;--c1-nav:48px;scroll-padding-top:calc(var(--c1-compact-bar) + var(--c1-nav) + 1px)}
+.header{position:fixed;inset:0 0 auto;z-index:10;border-bottom:1px solid var(--line);overflow:visible}
+.header-spacer{height:calc(var(--c1-full-bar) + var(--c1-nav) + 1px);pointer-events:none}
+.header .header-inner{height:var(--c1-full-bar);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:nowrap;overflow:hidden;transition:height .18s ease}
+.header .brand{flex:none;font-size:26px;gap:12px;line-height:1.18;white-space:nowrap}
+.header .brand .brand-logo{width:108px;height:108px;flex:0 0 auto;border-radius:20%}
+.header .brand .subbrand{font-size:12px;line-height:1.35;margin-top:5px}
+.header .head-controls{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.header .head-controls select{height:42px}
+.header .head-controls .gear{min-height:42px}
+.header .nav{height:var(--c1-nav);min-height:var(--c1-nav);max-height:var(--c1-nav);align-items:stretch}
+.header .nav button{display:flex;align-items:center;justify-content:center;min-width:0;padding:8px 16px;line-height:1.14}
+html[data-header-mode=compact] .header .header-inner{height:var(--c1-compact-bar)}
+html[data-header-mode=compact] .header .brand{font-size:21px;gap:8px}
+html[data-header-mode=compact] .header .brand .brand-logo{width:40px;height:40px;border-radius:22%}
+html[data-header-mode=compact] .header .brand .subbrand{font-size:11px;margin-top:2px}
+.install-option .app-icon img{display:block;width:100%;height:100%;object-fit:contain;border-radius:20%}
+@media(max-width:760px){
+  :root{--c1-full-bar:160px;--c1-compact-bar:60px;--c1-nav:48px}
+  .header .header-inner{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:96px 40px;gap:6px;padding:9px 12px;align-items:center}
+  .header .brand{font-size:24px;gap:10px;justify-content:center;max-width:100%;flex:none}
+  .header .brand .brand-logo{width:96px;height:96px}
+  .header .brand .subbrand{font-size:11px;margin-top:4px}
+  .header .head-controls{width:100%;gap:8px;justify-content:space-between}
+  .header .head-controls label{display:none}
+  .header .head-controls select{height:40px;flex:1;max-width:none;min-width:0;font-size:14px;padding:5px 8px}
+  .header .head-controls .gear{width:42px;height:40px;min-height:40px;flex:0 0 42px;padding:6px;display:grid;place-items:center}
+  .header .head-controls .gear .ico{width:20px;height:20px}
+  .header .nav{display:grid;grid-template-columns:.78fr 1.25fr 1.06fr .97fr 1fr;gap:0;padding:0 6px}
+  .header .nav button{white-space:normal;overflow-wrap:normal;padding:6px 2px;line-height:1.1;font-size:13px;text-align:center}
+  html[data-header-mode=compact] .header .header-inner{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:6px;padding:8px 10px}
+  html[data-header-mode=compact] .header .brand{font-size:16px;gap:5px;justify-content:flex-start;min-width:0}
+  html[data-header-mode=compact] .header .brand .brand-logo{width:40px;height:40px}
+  html[data-header-mode=compact] .header .brand .subbrand{font-size:9px;margin-top:2px}
+  html[data-header-mode=compact] .header .head-controls{width:auto;flex:1;justify-content:flex-end;gap:4px;min-width:0}
+  html[data-header-mode=compact] .header .head-controls select{height:36px;width:100px;max-width:100px;min-width:74px;font-size:12px;padding:4px}
+  html[data-header-mode=compact] .header .head-controls .gear{height:36px;width:36px;min-height:36px;flex:0 0 36px}
+}
+@media(max-width:380px){
+  .header .nav button{font-size:12px}
+  html[data-header-mode=compact] .header .brand{font-size:15px}
+  html[data-header-mode=compact] .header .head-controls select{max-width:92px}
+}
+@media(max-width:340px){
+  .header .brand{font-size:21px;gap:8px}
+  .header .brand .brand-logo{width:84px;height:84px}
+  html[data-header-mode=compact] .header .brand{font-size:14px;gap:4px}
+  html[data-header-mode=compact] .header .brand .brand-logo{width:35px;height:35px}
+  html[data-header-mode=compact] .header .brand .subbrand{font-size:8px}
+  html[data-header-mode=compact] .header .header-inner{padding:8px 6px;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){.header .header-inner{transition:none}}

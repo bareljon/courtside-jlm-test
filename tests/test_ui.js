@@ -14,7 +14,7 @@ const d=JSON.parse(data),pending=d.games.filter(g=>[g.home,g.away].includes('מ�
 run('openCalendar(favorite,next(favorite))');run("calendarState.scope='future';drawModal()");assert(modal().includes('הורדת '+pending.length+' משחקים ליומן'));
 const ics=run('makeICS()');assert.equal((ics.match(/BEGIN:VEVENT/g)||[]).length,pending.length);assert.equal((ics.match(/BEGIN:VALARM/g)||[]).length,pending.length);assert(ics.split('\r\n').every(l=>Buffer.byteLength(l)<=75));if(pending.length)assert(ics.includes('TRIGGER:-PT90M'));
 run("calendarState.mode='subscribe';drawModal()");assert(modal().includes('calendar/mfa.ics'));assert(!modal().includes('https://…'));
-run("openModal('settings')");assert(!modal().includes('מקורות הדגמה'));assert(modal().includes('אפליקציית ניווט מועדפת'));run("extraChange({target:{id:'settingsNav',value:'google'}})");assert.equal(ls.get('court-test-nav'),'google');run("extraChange({target:{id:'prefReminder',value:'60'}});openCalendar(favorite,null)");assert.equal(run('calendarState.reminder'),60);
+run("openModal('settings')");assert(modal().includes('id="settingsTheme"'));run("extraChange({target:{id:'settingsTheme',value:'light'}})");assert.equal(doc.documentElement.dataset.theme,'light');assert.equal(ls.get('court-test-theme'),'light');run("extraChange({target:{id:'settingsTheme',value:'dark'}})");assert(!modal().includes('מקורות הדגמה'));assert(modal().includes('אפליקציית ניווט מועדפת'));run("extraChange({target:{id:'settingsNav',value:'google'}})");assert.equal(ls.get('court-test-nav'),'google');run("extraChange({target:{id:'prefReminder',value:'60'}});openCalendar(favorite,null)");assert.equal(run('calendarState.reminder'),60);
 if(pending.length){run("openNav(next(favorite))");assert(modal().includes('Google Maps'));assert(modal().includes('Waze'));assert(modal().includes('Apple Maps'))}
 const meetings=d.games.filter(g=>[g.home,g.away].includes('משרד החוץ')&&[g.home,g.away].includes('בנק מרכנתיל'));
 for(const g of meetings){ctx.location.hash='#compare?'+new URLSearchParams({a:'משרד החוץ',b:'בנק מרכנתיל',match:g.id});run('readRoute();render()');assert(main().includes('<h1>הכנה למשחק</h1>'));assert(main().includes('<strong>מחזור '+g.round+' ·'))}
@@ -53,3 +53,8 @@ assert(run("crest('מ. המשפטים')").includes('scale(1.2)'));assert(run('cr
 ctx.location.hash='#games';run('readRoute();render()');assert(main().includes('מרכז פיס קהילתי – תיכון טדי קולק'));
 console.log('PASS short links for all fixtures, shortened shared message, navigation coordinates, venue display and expanded logos.');
 
+
+ctx.window.scrollY=180;run('syncHeaderC1()');assert.equal(doc.documentElement.dataset.headerMode,'compact');
+ctx.window.scrollY=65;run('syncHeaderC1()');assert.equal(doc.documentElement.dataset.headerMode,'compact');
+ctx.window.scrollY=0;run('syncHeaderC1()');assert.equal(doc.documentElement.dataset.headerMode,'full');
+console.log('PASS C1 header scroll thresholds and theme preferences.');

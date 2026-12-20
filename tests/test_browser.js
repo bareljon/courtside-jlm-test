@@ -23,7 +23,28 @@ const server=http.createServer((req,res)=>{
    const brand=pg.locator('.brand-logo');await brand.waitFor();
    await pg.waitForFunction(()=>document.querySelector('.brand-logo')?.naturalWidth===192);
    assert.equal(await brand.getAttribute('src'),'./icon-d1-192.png');
-   assert.equal(Math.round((await brand.boundingBox()).width),width<=760?30:39);
+   assert.equal(Math.round((await brand.boundingBox()).width),width<=760?96:108);
+   assert.equal(await pg.locator('html').getAttribute('data-header-mode'),'full');
+   const fullHeight=await pg.locator('#siteHeader').evaluate(e=>e.offsetHeight);
+   const spacerHeight=await pg.locator('.header-spacer').evaluate(e=>e.offsetHeight);
+   assert.equal(fullHeight,spacerHeight);
+   // Ensure a scrollable document at every test viewport without changing the page layout.
+   await pg.evaluate(()=>{document.body.style.minHeight='1600px';window.scrollTo(0,250)});
+   await pg.waitForFunction(()=>document.documentElement.dataset.headerMode==='compact');
+   await pg.waitForFunction(()=>document.querySelector('#siteHeader').offsetHeight<=115);
+   assert.equal(Math.round((await brand.boundingBox()).width),40);
+   assert.equal(await pg.locator('.header-spacer').evaluate(e=>e.offsetHeight),spacerHeight);
+   assert(Math.abs(await pg.evaluate(()=>window.scrollY)-250)<=2,'header shrink shifted scroll position');
+   assert(await fits(),'compact header overflow '+width);
+   assert(await pg.locator('#favorite').isVisible());assert(await pg.locator('.header .gear').isVisible());
+   assert.equal(await pg.locator('#siteHeader').evaluate(e=>Math.round(e.getBoundingClientRect().top)),0);
+   if(process.env.SCREENSHOTS)await pg.screenshot({path:path.join(process.env.SCREENSHOTS,'compact-'+width+'.png')});
+   await pg.evaluate(()=>window.scrollTo(0,65));await pg.waitForTimeout(100);
+   assert.equal(await pg.locator('html').getAttribute('data-header-mode'),'compact');
+   await pg.evaluate(()=>window.scrollTo(0,0));await pg.waitForFunction(()=>document.documentElement.dataset.headerMode==='full');
+   await pg.waitForFunction(h=>document.querySelector('#siteHeader').offsetHeight===h,fullHeight);
+   assert.equal(Math.round((await brand.boundingBox()).width),width<=760?96:108);
+   await pg.evaluate(()=>document.body.style.minHeight='');
    if(process.env.SCREENSHOTS){fs.mkdirSync(process.env.SCREENSHOTS,{recursive:true});await pg.screenshot({path:path.join(process.env.SCREENSHOTS,'home-'+width+'.png')})}
    if(pending){
     await pg.locator('.hero [data-calendar]').click();await pg.waitForSelector('dialog[open]');
@@ -55,7 +76,7 @@ const server=http.createServer((req,res)=>{
     }
    }
    await pg.locator('[aria-label="העדפות משתמש"]').click();
-   await pg.locator('#prefReminder').selectOption('60');if(process.env.SCREENSHOTS)await pg.screenshot({path:path.join(process.env.SCREENSHOTS,'settings-'+width+'.png')});
+   assert.equal(await pg.locator('dialog .app-icon img').getAttribute('src'),'./icon-d1-192.png');assert.equal(await pg.locator('#theme').count(),0);await pg.locator('#prefReminder').selectOption('60');if(process.env.SCREENSHOTS)await pg.screenshot({path:path.join(process.env.SCREENSHOTS,'settings-'+width+'.png')});
    await pg.locator('#closeModal').click();
    await pg.locator('[data-page=games]').first().click();await pg.waitForSelector('#filter-team');
    await pg.locator('#filter-team').selectOption(team);await pg.locator('#filter-status').selectOption('pending');
@@ -63,7 +84,10 @@ const server=http.createServer((req,res)=>{
    await pg.locator('[data-page=standings]').first().click();await pg.waitForSelector('table');await pg.locator('[data-mode=pro]').click();
    assert.equal(await pg.locator('tbody tr').count(),d.teams.length);assert(await fits(),'standings overflow '+width);
    await pg.locator('[data-page=team]').first().click();await pg.waitForSelector('#select-team');
-   await pg.locator('#theme').click();assert.equal(await pg.locator('html').getAttribute('data-theme'),'light');assert(await fits(),'team overflow '+width);assert(await brand.evaluate(el=>el.naturalWidth===192));
+   await pg.locator('.header [data-open-settings]').click();await pg.waitForSelector('dialog[open]');
+   assert.equal(await pg.locator('#settingsTheme').inputValue(),'dark');await pg.locator('#settingsTheme').selectOption('light');
+   assert.equal(await pg.locator('html').getAttribute('data-theme'),'light');
+   await pg.locator('#closeModal').click();assert(await fits(),'team overflow '+width);assert(await brand.evaluate(el=>el.naturalWidth===192));
    await pg.locator('[data-page=home]').first().click();await pg.waitForSelector('main h1');
    if(process.env.SCREENSHOTS)await pg.screenshot({path:path.join(process.env.SCREENSHOTS,'light-'+width+'.png')});
    assert(!errors.length,errors.join('\n'));

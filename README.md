@@ -8,3 +8,5 @@ Waze shortcuts now serve a user-gesture launch page with direct native app, offi
 WhatsApp Waze links use the official direct HTTPS deep-link format rather than a redirect. When an installed app cannot be launched by the OS, the game preparation screen still offers the native launch-page fallback. Verified coordinates are used only for Ramot; other venues use the published street address. Existing short launch URLs remain supported.
 
 D1 is the approved app brand. The generated icon payloads in pwa/icons.json include standard, separate maskable, Apple touch and 32px favicon artwork. The build preserves legacy icon paths; the staging app keeps its TEST title for identification.
+
+C1 header: expanded brand at the top (96px mobile, 108px desktop), compact 40px logo after scrolling 120px, restored within 24px of the top. Fixed header and invariant spacer prevent layout jumps; theme is now in settings. App icon stays D1.
