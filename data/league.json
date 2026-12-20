@@ -1,0 +1,1676 @@
+{
+  "season": "2026-2027",
+  "source_url": "https://amuta-sport.org.il/leagues/basketball-c/",
+  "source": "live",
+  "captured_at": "2026-12-20T07:25:02.089240+02:00",
+  "validation": "matched_official_standings",
+  "counts": {
+    "technical": 12,
+    "played": 20,
+    "overdue": 1,
+    "pending": 48
+  },
+  "games": [
+    {
+      "id": "1|בנק ירושלים|לביא רכבת הקלה",
+      "round": 1,
+      "home": "בנק ירושלים",
+      "away": "לביא רכבת הקלה",
+      "datetime": "2026-11-03T18:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס רמות",
+      "home_score": 20,
+      "away_score": 0,
+      "status": "technical"
+    },
+    {
+      "id": "1|בנק מרכנתיל|ל. לסטטיסטיקה",
+      "round": 1,
+      "home": "ל. לסטטיסטיקה",
+      "away": "בנק מרכנתיל",
+      "datetime": "2026-11-03T20:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס גילה",
+      "home_score": 32,
+      "away_score": 30,
+      "status": "played"
+    },
+    {
+      "id": "1|מ. רוה\"מ א|משרד האוצר",
+      "round": 1,
+      "home": "משרד האוצר",
+      "away": "מ. רוה\"מ א",
+      "datetime": "2026-11-03T21:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס גילה",
+      "home_score": 33,
+      "away_score": 40,
+      "status": "played"
+    },
+    {
+      "id": "1|גשר אלנבי|הנהלת בתי משפט",
+      "round": 1,
+      "home": "גשר אלנבי",
+      "away": "הנהלת בתי משפט",
+      "datetime": "2026-11-04T17:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": 16,
+      "away_score": 52,
+      "status": "played"
+    },
+    {
+      "id": "1|מ. המשפטים|משרד החוץ",
+      "round": 1,
+      "home": "משרד החוץ",
+      "away": "מ. המשפטים",
+      "datetime": "2026-11-04T18:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": 30,
+      "away_score": 21,
+      "status": "played"
+    },
+    {
+      "id": "2|בנק מרכנתיל|לביא רכבת הקלה",
+      "round": 2,
+      "home": "לביא רכבת הקלה",
+      "away": "בנק מרכנתיל",
+      "datetime": "2026-11-10T18:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס רמות",
+      "home_score": 0,
+      "away_score": 20,
+      "status": "technical"
+    },
+    {
+      "id": "2|בנק ירושלים|הנהלת בתי משפט",
+      "round": 2,
+      "home": "בנק ירושלים",
+      "away": "הנהלת בתי משפט",
+      "datetime": "2026-11-10T20:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס גילה",
+      "home_score": 42,
+      "away_score": 34,
+      "status": "played"
+    },
+    {
+      "id": "2|ל. לסטטיסטיקה|מ. המשפטים",
+      "round": 2,
+      "home": "ל. לסטטיסטיקה",
+      "away": "מ. המשפטים",
+      "datetime": "2026-11-10T21:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס גילה",
+      "home_score": null,
+      "away_score": null,
+      "status": "overdue"
+    },
+    {
+      "id": "2|גשר אלנבי|מ. רוה\"מ א",
+      "round": 2,
+      "home": "גשר אלנבי",
+      "away": "מ. רוה\"מ א",
+      "datetime": "2026-11-11T17:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": 22,
+      "away_score": 14,
+      "status": "played"
+    },
+    {
+      "id": "2|משרד האוצר|משרד החוץ",
+      "round": 2,
+      "home": "משרד האוצר",
+      "away": "משרד החוץ",
+      "datetime": "2026-11-11T18:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": 12,
+      "away_score": 26,
+      "status": "played"
+    },
+    {
+      "id": "3|לביא רכבת הקלה|מ. המשפטים",
+      "round": 3,
+      "home": "לביא רכבת הקלה",
+      "away": "מ. המשפטים",
+      "datetime": "2026-11-17T18:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס רמות",
+      "home_score": 0,
+      "away_score": 20,
+      "status": "technical"
+    },
+    {
+      "id": "3|בנק ירושלים|בנק מרכנתיל",
+      "round": 3,
+      "home": "בנק ירושלים",
+      "away": "בנק מרכנתיל",
+      "datetime": "2026-11-17T20:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס גילה",
+      "home_score": 44,
+      "away_score": 21,
+      "status": "played"
+    },
+    {
+      "id": "3|הנהלת בתי משפט|מ. רוה\"מ א",
+      "round": 3,
+      "home": "הנהלת בתי משפט",
+      "away": "מ. רוה\"מ א",
+      "datetime": "2026-11-17T21:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס גילה",
+      "home_score": 30,
+      "away_score": 16,
+      "status": "played"
+    },
+    {
+      "id": "3|גשר אלנבי|משרד החוץ",
+      "round": 3,
+      "home": "גשר אלנבי",
+      "away": "משרד החוץ",
+      "datetime": "2026-11-18T17:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": 9,
+      "away_score": 37,
+      "status": "played"
+    },
+    {
+      "id": "3|ל. לסטטיסטיקה|משרד האוצר",
+      "round": 3,
+      "home": "ל. לסטטיסטיקה",
+      "away": "משרד האוצר",
+      "datetime": "2026-11-18T18:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": 30,
+      "away_score": 43,
+      "status": "played"
+    },
+    {
+      "id": "4|לביא רכבת הקלה|משרד האוצר",
+      "round": 4,
+      "home": "לביא רכבת הקלה",
+      "away": "משרד האוצר",
+      "datetime": "2026-11-24T18:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס רמות",
+      "home_score": 0,
+      "away_score": 20,
+      "status": "technical"
+    },
+    {
+      "id": "4|בנק ירושלים|מ. רוה\"מ א",
+      "round": 4,
+      "home": "בנק ירושלים",
+      "away": "מ. רוה\"מ א",
+      "datetime": "2026-11-24T20:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס גילה",
+      "home_score": 50,
+      "away_score": 44,
+      "status": "played"
+    },
+    {
+      "id": "4|בנק מרכנתיל|מ. המשפטים",
+      "round": 4,
+      "home": "בנק מרכנתיל",
+      "away": "מ. המשפטים",
+      "datetime": "2026-11-24T21:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס גילה",
+      "home_score": 18,
+      "away_score": 32,
+      "status": "played"
+    },
+    {
+      "id": "4|גשר אלנבי|ל. לסטטיסטיקה",
+      "round": 4,
+      "home": "גשר אלנבי",
+      "away": "ל. לסטטיסטיקה",
+      "datetime": "2026-11-25T17:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": 33,
+      "away_score": 22,
+      "status": "played"
+    },
+    {
+      "id": "4|הנהלת בתי משפט|משרד החוץ",
+      "round": 4,
+      "home": "הנהלת בתי משפט",
+      "away": "משרד החוץ",
+      "datetime": "2026-11-25T18:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": 35,
+      "away_score": 24,
+      "status": "played"
+    },
+    {
+      "id": "5|גשר אלנבי|לביא רכבת הקלה",
+      "round": 5,
+      "home": "לביא רכבת הקלה",
+      "away": "גשר אלנבי",
+      "datetime": "2026-12-01T18:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס רמות",
+      "home_score": 0,
+      "away_score": 20,
+      "status": "technical"
+    },
+    {
+      "id": "5|בנק ירושלים|מ. המשפטים",
+      "round": 5,
+      "home": "בנק ירושלים",
+      "away": "מ. המשפטים",
+      "datetime": "2026-12-01T20:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס גילה",
+      "home_score": 0,
+      "away_score": 20,
+      "status": "technical"
+    },
+    {
+      "id": "5|מ. רוה\"מ א|משרד החוץ",
+      "round": 5,
+      "home": "מ. רוה\"מ א",
+      "away": "משרד החוץ",
+      "datetime": "2026-12-01T21:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס גילה",
+      "home_score": 0,
+      "away_score": 20,
+      "status": "technical"
+    },
+    {
+      "id": "5|בנק מרכנתיל|משרד האוצר",
+      "round": 5,
+      "home": "בנק מרכנתיל",
+      "away": "משרד האוצר",
+      "datetime": "2026-12-02T17:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": 26,
+      "away_score": 53,
+      "status": "played"
+    },
+    {
+      "id": "5|הנהלת בתי משפט|ל. לסטטיסטיקה",
+      "round": 5,
+      "home": "הנהלת בתי משפט",
+      "away": "ל. לסטטיסטיקה",
+      "datetime": "2026-12-02T18:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": 20,
+      "away_score": 0,
+      "status": "technical"
+    },
+    {
+      "id": "6|הנהלת בתי משפט|לביא רכבת הקלה",
+      "round": 6,
+      "home": "הנהלת בתי משפט",
+      "away": "לביא רכבת הקלה",
+      "datetime": "2026-12-14T20:30:00+02:00",
+      "day": "שני",
+      "venue": "מתנ\"ס רמות",
+      "home_score": 20,
+      "away_score": 0,
+      "status": "technical"
+    },
+    {
+      "id": "6|מ. המשפטים|משרד האוצר",
+      "round": 6,
+      "home": "מ. המשפטים",
+      "away": "משרד האוצר",
+      "datetime": "2026-12-15T18:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס רמות",
+      "home_score": 21,
+      "away_score": 22,
+      "status": "played"
+    },
+    {
+      "id": "6|בנק ירושלים|משרד החוץ",
+      "round": 6,
+      "home": "בנק ירושלים",
+      "away": "משרד החוץ",
+      "datetime": "2026-12-15T20:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס גילה",
+      "home_score": 22,
+      "away_score": 33,
+      "status": "played"
+    },
+    {
+      "id": "6|ל. לסטטיסטיקה|מ. רוה\"מ א",
+      "round": 6,
+      "home": "מ. רוה\"מ א",
+      "away": "ל. לסטטיסטיקה",
+      "datetime": "2026-12-15T21:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס גילה",
+      "home_score": 52,
+      "away_score": 36,
+      "status": "played"
+    },
+    {
+      "id": "6|בנק מרכנתיל|גשר אלנבי",
+      "round": 6,
+      "home": "בנק מרכנתיל",
+      "away": "גשר אלנבי",
+      "datetime": "2026-12-16T17:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": 29,
+      "away_score": 32,
+      "status": "played"
+    },
+    {
+      "id": "7|גשר אלנבי|מ. המשפטים",
+      "round": 7,
+      "home": "מ. המשפטים",
+      "away": "גשר אלנבי",
+      "datetime": "2026-12-22T18:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס רמות",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "7|בנק ירושלים|משרד האוצר",
+      "round": 7,
+      "home": "בנק ירושלים",
+      "away": "משרד האוצר",
+      "datetime": "2026-12-22T20:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס גילה",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "7|ל. לסטטיסטיקה|משרד החוץ",
+      "round": 7,
+      "home": "משרד החוץ",
+      "away": "ל. לסטטיסטיקה",
+      "datetime": "2026-12-22T21:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס גילה",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "7|לביא רכבת הקלה|מ. רוה\"מ א",
+      "round": 7,
+      "home": "מ. רוה\"מ א",
+      "away": "לביא רכבת הקלה",
+      "datetime": "2026-12-23T17:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": 20,
+      "away_score": 0,
+      "status": "technical"
+    },
+    {
+      "id": "7|בנק מרכנתיל|הנהלת בתי משפט",
+      "round": 7,
+      "home": "בנק מרכנתיל",
+      "away": "הנהלת בתי משפט",
+      "datetime": "2026-12-23T18:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "8|בנק ירושלים|ל. לסטטיסטיקה",
+      "round": 8,
+      "home": "בנק ירושלים",
+      "away": "ל. לסטטיסטיקה",
+      "datetime": "2026-12-28T20:30:00+02:00",
+      "day": "שני",
+      "venue": "מתנ\"ס רמות",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "8|הנהלת בתי משפט|מ. המשפטים",
+      "round": 8,
+      "home": "מ. המשפטים",
+      "away": "הנהלת בתי משפט",
+      "datetime": "2026-12-29T18:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס רמות",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "8|לביא רכבת הקלה|משרד החוץ",
+      "round": 8,
+      "home": "משרד החוץ",
+      "away": "לביא רכבת הקלה",
+      "datetime": "2026-12-29T20:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס גילה",
+      "home_score": 20,
+      "away_score": 0,
+      "status": "technical"
+    },
+    {
+      "id": "8|בנק מרכנתיל|מ. רוה\"מ א",
+      "round": 8,
+      "home": "מ. רוה\"מ א",
+      "away": "בנק מרכנתיל",
+      "datetime": "2026-12-29T21:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס גילה",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "8|גשר אלנבי|משרד האוצר",
+      "round": 8,
+      "home": "משרד האוצר",
+      "away": "גשר אלנבי",
+      "datetime": "2026-12-30T17:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "9|מ. המשפטים|מ. רוה\"מ א",
+      "round": 9,
+      "home": "מ. המשפטים",
+      "away": "מ. רוה\"מ א",
+      "datetime": "2027-01-05T18:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס רמות",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "9|ל. לסטטיסטיקה|לביא רכבת הקלה",
+      "round": 9,
+      "home": "ל. לסטטיסטיקה",
+      "away": "לביא רכבת הקלה",
+      "datetime": "2027-01-05T20:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס גילה",
+      "home_score": 20,
+      "away_score": 0,
+      "status": "technical"
+    },
+    {
+      "id": "9|הנהלת בתי משפט|משרד האוצר",
+      "round": 9,
+      "home": "משרד האוצר",
+      "away": "הנהלת בתי משפט",
+      "datetime": "2027-01-05T21:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס גילה",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "9|בנק ירושלים|גשר אלנבי",
+      "round": 9,
+      "home": "בנק ירושלים",
+      "away": "גשר אלנבי",
+      "datetime": "2027-01-06T17:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "9|בנק מרכנתיל|משרד החוץ",
+      "round": 9,
+      "home": "משרד החוץ",
+      "away": "בנק מרכנתיל",
+      "datetime": "2027-01-06T18:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "10|גשר אלנבי|מ. רוה\"מ א",
+      "round": 10,
+      "home": "מ. רוה\"מ א",
+      "away": "גשר אלנבי",
+      "datetime": "2027-01-20T17:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "10|בנק ירושלים|בנק מרכנתיל",
+      "round": 10,
+      "home": "בנק מרכנתיל",
+      "away": "בנק ירושלים",
+      "datetime": "2027-01-20T18:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "10|ל. לסטטיסטיקה|מ. המשפטים",
+      "round": 10,
+      "home": "מ. המשפטים",
+      "away": "ל. לסטטיסטיקה",
+      "datetime": "2027-01-20T19:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "10|משרד האוצר|משרד החוץ",
+      "round": 10,
+      "home": "משרד החוץ",
+      "away": "משרד האוצר",
+      "datetime": "2027-01-20T20:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "11|בנק ירושלים|הנהלת בתי משפט",
+      "round": 11,
+      "home": "הנהלת בתי משפט",
+      "away": "בנק ירושלים",
+      "datetime": "2027-01-26T20:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס גילה",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "11|בנק מרכנתיל|ל. לסטטיסטיקה",
+      "round": 11,
+      "home": "בנק מרכנתיל",
+      "away": "ל. לסטטיסטיקה",
+      "datetime": "2027-01-27T18:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "11|מ. רוה\"מ א|משרד האוצר",
+      "round": 11,
+      "home": "מ. רוה\"מ א",
+      "away": "משרד האוצר",
+      "datetime": "2027-01-27T19:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "11|מ. המשפטים|משרד החוץ",
+      "round": 11,
+      "home": "מ. המשפטים",
+      "away": "משרד החוץ",
+      "datetime": "2027-01-27T20:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "12|גשר אלנבי|הנהלת בתי משפט",
+      "round": 12,
+      "home": "הנהלת בתי משפט",
+      "away": "גשר אלנבי",
+      "datetime": "2027-02-03T18:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "12|בנק ירושלים|ל. לסטטיסטיקה",
+      "round": 12,
+      "home": "בנק ירושלים",
+      "away": "ל. לסטטיסטיקה",
+      "datetime": "2027-02-03T19:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "12|בנק מרכנתיל|משרד החוץ",
+      "round": 12,
+      "home": "בנק מרכנתיל",
+      "away": "משרד החוץ",
+      "datetime": "2027-02-03T20:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מתנ\"ס גילה",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "12|מ. המשפטים|מ. רוה\"מ א",
+      "round": 12,
+      "home": "מ. רוה\"מ א",
+      "away": "מ. המשפטים",
+      "datetime": "2027-02-03T21:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מתנ\"ס גילה",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "13|הנהלת בתי משפט|ל. לסטטיסטיקה",
+      "round": 13,
+      "home": "הנהלת בתי משפט",
+      "away": "ל. לסטטיסטיקה",
+      "datetime": "2027-02-08T20:30:00+02:00",
+      "day": "שני",
+      "venue": "מתנ\"ס רמות",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "13|בנק ירושלים|משרד החוץ",
+      "round": 13,
+      "home": "בנק ירושלים",
+      "away": "משרד החוץ",
+      "datetime": "2027-02-09T20:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס גילה",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "13|גשר אלנבי|משרד האוצר",
+      "round": 13,
+      "home": "גשר אלנבי",
+      "away": "משרד האוצר",
+      "datetime": "2027-02-10T17:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "13|בנק מרכנתיל|מ. רוה\"מ א",
+      "round": 13,
+      "home": "בנק מרכנתיל",
+      "away": "מ. רוה\"מ א",
+      "datetime": "2027-02-10T18:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "14|הנהלת בתי משפט|משרד האוצר",
+      "round": 14,
+      "home": "הנהלת בתי משפט",
+      "away": "משרד האוצר",
+      "datetime": "2027-02-14T18:30:00+02:00",
+      "day": "ראשון",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "14|ל. לסטטיסטיקה|משרד החוץ",
+      "round": 14,
+      "home": "ל. לסטטיסטיקה",
+      "away": "משרד החוץ",
+      "datetime": "2027-02-15T20:30:00+02:00",
+      "day": "שני",
+      "venue": "מתנ\"ס רמות",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "14|בנק ירושלים|מ. רוה\"מ א",
+      "round": 14,
+      "home": "בנק ירושלים",
+      "away": "מ. רוה\"מ א",
+      "datetime": "2027-02-16T21:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס גילה",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "14|גשר אלנבי|מ. המשפטים",
+      "round": 14,
+      "home": "גשר אלנבי",
+      "away": "מ. המשפטים",
+      "datetime": "2027-02-17T17:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "15|הנהלת בתי משפט|משרד החוץ",
+      "round": 15,
+      "home": "הנהלת בתי משפט",
+      "away": "משרד החוץ",
+      "datetime": "2027-02-21T17:30:00+02:00",
+      "day": "ראשון",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "15|מ. המשפטים|משרד האוצר",
+      "round": 15,
+      "home": "משרד האוצר",
+      "away": "מ. המשפטים",
+      "datetime": "2027-02-22T20:30:00+02:00",
+      "day": "שני",
+      "venue": "מתנ\"ס רמות",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "15|ל. לסטטיסטיקה|מ. רוה\"מ א",
+      "round": 15,
+      "home": "ל. לסטטיסטיקה",
+      "away": "מ. רוה\"מ א",
+      "datetime": "2027-02-23T18:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס רמות",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "15|בנק מרכנתיל|גשר אלנבי",
+      "round": 15,
+      "home": "גשר אלנבי",
+      "away": "בנק מרכנתיל",
+      "datetime": "2027-02-24T17:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "16|הנהלת בתי משפט|מ. המשפטים",
+      "round": 16,
+      "home": "הנהלת בתי משפט",
+      "away": "מ. המשפטים",
+      "datetime": "2027-02-28T18:30:00+02:00",
+      "day": "ראשון",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "16|מ. רוה\"מ א|משרד החוץ",
+      "round": 16,
+      "home": "משרד החוץ",
+      "away": "מ. רוה\"מ א",
+      "datetime": "2027-03-01T20:30:00+02:00",
+      "day": "שני",
+      "venue": "מתנ\"ס רמות",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "16|בנק מרכנתיל|משרד האוצר",
+      "round": 16,
+      "home": "משרד האוצר",
+      "away": "בנק מרכנתיל",
+      "datetime": "2027-03-02T18:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס רמות",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "16|בנק ירושלים|גשר אלנבי",
+      "round": 16,
+      "home": "גשר אלנבי",
+      "away": "בנק ירושלים",
+      "datetime": "2027-03-03T17:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "17|הנהלת בתי משפט|מ. רוה\"מ א",
+      "round": 17,
+      "home": "הנהלת בתי משפט",
+      "away": "מ. רוה\"מ א",
+      "datetime": "2027-03-08T20:30:00+02:00",
+      "day": "שני",
+      "venue": "מתנ\"ס רמות",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "17|בנק מרכנתיל|מ. המשפטים",
+      "round": 17,
+      "home": "מ. המשפטים",
+      "away": "בנק מרכנתיל",
+      "datetime": "2027-03-09T18:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס רמות",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "17|בנק ירושלים|משרד האוצר",
+      "round": 17,
+      "home": "משרד האוצר",
+      "away": "בנק ירושלים",
+      "datetime": "2027-03-09T21:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס גילה",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "17|גשר אלנבי|ל. לסטטיסטיקה",
+      "round": 17,
+      "home": "ל. לסטטיסטיקה",
+      "away": "גשר אלנבי",
+      "datetime": "2027-03-10T17:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "18|בנק מרכנתיל|הנהלת בתי משפט",
+      "round": 18,
+      "home": "הנהלת בתי משפט",
+      "away": "בנק מרכנתיל",
+      "datetime": "2027-03-14T20:30:00+02:00",
+      "day": "ראשון",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "18|בנק ירושלים|מ. המשפטים",
+      "round": 18,
+      "home": "מ. המשפטים",
+      "away": "בנק ירושלים",
+      "datetime": "2027-03-16T18:30:00+02:00",
+      "day": "שלישי",
+      "venue": "מתנ\"ס רמות",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "18|גשר אלנבי|משרד החוץ",
+      "round": 18,
+      "home": "משרד החוץ",
+      "away": "גשר אלנבי",
+      "datetime": "2027-03-17T17:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "18|ל. לסטטיסטיקה|משרד האוצר",
+      "round": 18,
+      "home": "משרד האוצר",
+      "away": "ל. לסטטיסטיקה",
+      "datetime": "2027-03-17T18:30:00+02:00",
+      "day": "רביעי",
+      "venue": "מרכז הפיס-פסגת זאב",
+      "home_score": null,
+      "away_score": null,
+      "status": "pending"
+    }
+  ],
+  "teams": [
+    {
+      "name": "משרד החוץ",
+      "official": {
+        "games": 7,
+        "wins": 6,
+        "draws": 0,
+        "losses": 1,
+        "technical_losses": 0,
+        "points_for": 190,
+        "points_against": 99,
+        "difference": 91,
+        "league_points": 13,
+        "rank": 1
+      },
+      "professional": {
+        "played": 5,
+        "wins": 4,
+        "losses": 1,
+        "technical_wins": 2,
+        "technical_losses": 0,
+        "points_for": 150,
+        "points_against": 99,
+        "elo": 1544.61,
+        "form": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "results": [
+          {
+            "game_id": "1|מ. המשפטים|משרד החוץ",
+            "opponent": "מ. המשפטים",
+            "points_for": 30,
+            "points_against": 21
+          },
+          {
+            "game_id": "2|משרד האוצר|משרד החוץ",
+            "opponent": "משרד האוצר",
+            "points_for": 26,
+            "points_against": 12
+          },
+          {
+            "game_id": "3|גשר אלנבי|משרד החוץ",
+            "opponent": "גשר אלנבי",
+            "points_for": 37,
+            "points_against": 9
+          },
+          {
+            "game_id": "4|הנהלת בתי משפט|משרד החוץ",
+            "opponent": "הנהלת בתי משפט",
+            "points_for": 24,
+            "points_against": 35
+          },
+          {
+            "game_id": "6|בנק ירושלים|משרד החוץ",
+            "opponent": "בנק ירושלים",
+            "points_for": 33,
+            "points_against": 22
+          }
+        ],
+        "win_pct": 80.0,
+        "avg_for": 30.0,
+        "avg_against": 19.8,
+        "avg_difference": 10.2,
+        "last5": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "streak": 1,
+        "next_game": "7|ל. לסטטיסטיקה|משרד החוץ"
+      }
+    },
+    {
+      "name": "הנהלת בתי משפט",
+      "official": {
+        "games": 6,
+        "wins": 5,
+        "draws": 0,
+        "losses": 1,
+        "technical_losses": 0,
+        "points_for": 191,
+        "points_against": 98,
+        "difference": 93,
+        "league_points": 11,
+        "rank": 2
+      },
+      "professional": {
+        "played": 4,
+        "wins": 3,
+        "losses": 1,
+        "technical_wins": 2,
+        "technical_losses": 0,
+        "points_for": 151,
+        "points_against": 98,
+        "elo": 1532.61,
+        "form": [
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "results": [
+          {
+            "game_id": "1|גשר אלנבי|הנהלת בתי משפט",
+            "opponent": "גשר אלנבי",
+            "points_for": 52,
+            "points_against": 16
+          },
+          {
+            "game_id": "2|בנק ירושלים|הנהלת בתי משפט",
+            "opponent": "בנק ירושלים",
+            "points_for": 34,
+            "points_against": 42
+          },
+          {
+            "game_id": "3|הנהלת בתי משפט|מ. רוה\"מ א",
+            "opponent": "מ. רוה\"מ א",
+            "points_for": 30,
+            "points_against": 16
+          },
+          {
+            "game_id": "4|הנהלת בתי משפט|משרד החוץ",
+            "opponent": "משרד החוץ",
+            "points_for": 35,
+            "points_against": 24
+          }
+        ],
+        "win_pct": 75.0,
+        "avg_for": 37.75,
+        "avg_against": 24.5,
+        "avg_difference": 13.25,
+        "last5": [
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "streak": 2,
+        "next_game": "7|בנק מרכנתיל|הנהלת בתי משפט"
+      }
+    },
+    {
+      "name": "משרד האוצר",
+      "official": {
+        "games": 6,
+        "wins": 4,
+        "draws": 0,
+        "losses": 2,
+        "technical_losses": 0,
+        "points_for": 183,
+        "points_against": 143,
+        "difference": 40,
+        "league_points": 10,
+        "rank": 3
+      },
+      "professional": {
+        "played": 5,
+        "wins": 3,
+        "losses": 2,
+        "technical_wins": 1,
+        "technical_losses": 0,
+        "points_for": 163,
+        "points_against": 143,
+        "elo": 1517.94,
+        "form": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "results": [
+          {
+            "game_id": "1|מ. רוה\"מ א|משרד האוצר",
+            "opponent": "מ. רוה\"מ א",
+            "points_for": 33,
+            "points_against": 40
+          },
+          {
+            "game_id": "2|משרד האוצר|משרד החוץ",
+            "opponent": "משרד החוץ",
+            "points_for": 12,
+            "points_against": 26
+          },
+          {
+            "game_id": "3|ל. לסטטיסטיקה|משרד האוצר",
+            "opponent": "ל. לסטטיסטיקה",
+            "points_for": 43,
+            "points_against": 30
+          },
+          {
+            "game_id": "5|בנק מרכנתיל|משרד האוצר",
+            "opponent": "בנק מרכנתיל",
+            "points_for": 53,
+            "points_against": 26
+          },
+          {
+            "game_id": "6|מ. המשפטים|משרד האוצר",
+            "opponent": "מ. המשפטים",
+            "points_for": 22,
+            "points_against": 21
+          }
+        ],
+        "win_pct": 60.0,
+        "avg_for": 32.6,
+        "avg_against": 28.6,
+        "avg_difference": 4.0,
+        "last5": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "streak": 3,
+        "next_game": "7|בנק ירושלים|משרד האוצר"
+      }
+    },
+    {
+      "name": "גשר אלנבי",
+      "official": {
+        "games": 6,
+        "wins": 4,
+        "draws": 0,
+        "losses": 2,
+        "technical_losses": 0,
+        "points_for": 132,
+        "points_against": 154,
+        "difference": -22,
+        "league_points": 10,
+        "rank": 4
+      },
+      "professional": {
+        "played": 5,
+        "wins": 3,
+        "losses": 2,
+        "technical_wins": 1,
+        "technical_losses": 0,
+        "points_for": 112,
+        "points_against": 154,
+        "elo": 1516.42,
+        "form": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "results": [
+          {
+            "game_id": "1|גשר אלנבי|הנהלת בתי משפט",
+            "opponent": "הנהלת בתי משפט",
+            "points_for": 16,
+            "points_against": 52
+          },
+          {
+            "game_id": "2|גשר אלנבי|מ. רוה\"מ א",
+            "opponent": "מ. רוה\"מ א",
+            "points_for": 22,
+            "points_against": 14
+          },
+          {
+            "game_id": "3|גשר אלנבי|משרד החוץ",
+            "opponent": "משרד החוץ",
+            "points_for": 9,
+            "points_against": 37
+          },
+          {
+            "game_id": "4|גשר אלנבי|ל. לסטטיסטיקה",
+            "opponent": "ל. לסטטיסטיקה",
+            "points_for": 33,
+            "points_against": 22
+          },
+          {
+            "game_id": "6|בנק מרכנתיל|גשר אלנבי",
+            "opponent": "בנק מרכנתיל",
+            "points_for": 32,
+            "points_against": 29
+          }
+        ],
+        "win_pct": 60.0,
+        "avg_for": 22.4,
+        "avg_against": 30.8,
+        "avg_difference": -8.4,
+        "last5": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "streak": 2,
+        "next_game": "7|גשר אלנבי|מ. המשפטים"
+      }
+    },
+    {
+      "name": "בנק ירושלים",
+      "official": {
+        "games": 6,
+        "wins": 4,
+        "draws": 0,
+        "losses": 1,
+        "technical_losses": 1,
+        "points_for": 178,
+        "points_against": 152,
+        "difference": 26,
+        "league_points": 9,
+        "rank": 5
+      },
+      "professional": {
+        "played": 4,
+        "wins": 3,
+        "losses": 1,
+        "technical_wins": 1,
+        "technical_losses": 1,
+        "points_for": 158,
+        "points_against": 132,
+        "elo": 1528.22,
+        "form": [
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "results": [
+          {
+            "game_id": "2|בנק ירושלים|הנהלת בתי משפט",
+            "opponent": "הנהלת בתי משפט",
+            "points_for": 42,
+            "points_against": 34
+          },
+          {
+            "game_id": "3|בנק ירושלים|בנק מרכנתיל",
+            "opponent": "בנק מרכנתיל",
+            "points_for": 44,
+            "points_against": 21
+          },
+          {
+            "game_id": "4|בנק ירושלים|מ. רוה\"מ א",
+            "opponent": "מ. רוה\"מ א",
+            "points_for": 50,
+            "points_against": 44
+          },
+          {
+            "game_id": "6|בנק ירושלים|משרד החוץ",
+            "opponent": "משרד החוץ",
+            "points_for": 22,
+            "points_against": 33
+          }
+        ],
+        "win_pct": 75.0,
+        "avg_for": 39.5,
+        "avg_against": 33.0,
+        "avg_difference": 6.5,
+        "last5": [
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "streak": -1,
+        "next_game": "7|בנק ירושלים|משרד האוצר"
+      }
+    },
+    {
+      "name": "מ. רוה\"מ א",
+      "official": {
+        "games": 7,
+        "wins": 3,
+        "draws": 0,
+        "losses": 3,
+        "technical_losses": 1,
+        "points_for": 186,
+        "points_against": 191,
+        "difference": -5,
+        "league_points": 9,
+        "rank": 6
+      },
+      "professional": {
+        "played": 5,
+        "wins": 2,
+        "losses": 3,
+        "technical_wins": 1,
+        "technical_losses": 1,
+        "points_for": 166,
+        "points_against": 171,
+        "elo": 1485.37,
+        "form": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "results": [
+          {
+            "game_id": "1|מ. רוה\"מ א|משרד האוצר",
+            "opponent": "משרד האוצר",
+            "points_for": 40,
+            "points_against": 33
+          },
+          {
+            "game_id": "2|גשר אלנבי|מ. רוה\"מ א",
+            "opponent": "גשר אלנבי",
+            "points_for": 14,
+            "points_against": 22
+          },
+          {
+            "game_id": "3|הנהלת בתי משפט|מ. רוה\"מ א",
+            "opponent": "הנהלת בתי משפט",
+            "points_for": 16,
+            "points_against": 30
+          },
+          {
+            "game_id": "4|בנק ירושלים|מ. רוה\"מ א",
+            "opponent": "בנק ירושלים",
+            "points_for": 44,
+            "points_against": 50
+          },
+          {
+            "game_id": "6|ל. לסטטיסטיקה|מ. רוה\"מ א",
+            "opponent": "ל. לסטטיסטיקה",
+            "points_for": 52,
+            "points_against": 36
+          }
+        ],
+        "win_pct": 40.0,
+        "avg_for": 33.2,
+        "avg_against": 34.2,
+        "avg_difference": -1.0,
+        "last5": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "streak": 1,
+        "next_game": "8|בנק מרכנתיל|מ. רוה\"מ א"
+      }
+    },
+    {
+      "name": "מ. המשפטים",
+      "official": {
+        "games": 5,
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "technical_losses": 0,
+        "points_for": 114,
+        "points_against": 70,
+        "difference": 44,
+        "league_points": 8,
+        "rank": 7
+      },
+      "professional": {
+        "played": 3,
+        "wins": 1,
+        "losses": 2,
+        "technical_wins": 2,
+        "technical_losses": 0,
+        "points_for": 74,
+        "points_against": 70,
+        "elo": 1483.46,
+        "form": [
+          "L",
+          "W",
+          "L"
+        ],
+        "results": [
+          {
+            "game_id": "1|מ. המשפטים|משרד החוץ",
+            "opponent": "משרד החוץ",
+            "points_for": 21,
+            "points_against": 30
+          },
+          {
+            "game_id": "4|בנק מרכנתיל|מ. המשפטים",
+            "opponent": "בנק מרכנתיל",
+            "points_for": 32,
+            "points_against": 18
+          },
+          {
+            "game_id": "6|מ. המשפטים|משרד האוצר",
+            "opponent": "משרד האוצר",
+            "points_for": 21,
+            "points_against": 22
+          }
+        ],
+        "win_pct": 33.33,
+        "avg_for": 24.67,
+        "avg_against": 23.33,
+        "avg_difference": 1.33,
+        "last5": [
+          "L",
+          "W",
+          "L"
+        ],
+        "streak": -1,
+        "next_game": "7|גשר אלנבי|מ. המשפטים"
+      }
+    },
+    {
+      "name": "ל. לסטטיסטיקה",
+      "official": {
+        "games": 6,
+        "wins": 2,
+        "draws": 0,
+        "losses": 3,
+        "technical_losses": 1,
+        "points_for": 140,
+        "points_against": 178,
+        "difference": -38,
+        "league_points": 7,
+        "rank": 8
+      },
+      "professional": {
+        "played": 4,
+        "wins": 1,
+        "losses": 3,
+        "technical_wins": 1,
+        "technical_losses": 1,
+        "points_for": 120,
+        "points_against": 158,
+        "elo": 1464.78,
+        "form": [
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "results": [
+          {
+            "game_id": "1|בנק מרכנתיל|ל. לסטטיסטיקה",
+            "opponent": "בנק מרכנתיל",
+            "points_for": 32,
+            "points_against": 30
+          },
+          {
+            "game_id": "3|ל. לסטטיסטיקה|משרד האוצר",
+            "opponent": "משרד האוצר",
+            "points_for": 30,
+            "points_against": 43
+          },
+          {
+            "game_id": "4|גשר אלנבי|ל. לסטטיסטיקה",
+            "opponent": "גשר אלנבי",
+            "points_for": 22,
+            "points_against": 33
+          },
+          {
+            "game_id": "6|ל. לסטטיסטיקה|מ. רוה\"מ א",
+            "opponent": "מ. רוה\"מ א",
+            "points_for": 36,
+            "points_against": 52
+          }
+        ],
+        "win_pct": 25.0,
+        "avg_for": 30.0,
+        "avg_against": 39.5,
+        "avg_difference": -9.5,
+        "last5": [
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "streak": -3,
+        "next_game": "7|ל. לסטטיסטיקה|משרד החוץ"
+      }
+    },
+    {
+      "name": "בנק מרכנתיל",
+      "official": {
+        "games": 6,
+        "wins": 1,
+        "draws": 0,
+        "losses": 5,
+        "technical_losses": 0,
+        "points_for": 144,
+        "points_against": 193,
+        "difference": -49,
+        "league_points": 7,
+        "rank": 9
+      },
+      "professional": {
+        "played": 5,
+        "wins": 0,
+        "losses": 5,
+        "technical_wins": 1,
+        "technical_losses": 0,
+        "points_for": 124,
+        "points_against": 193,
+        "elo": 1426.6,
+        "form": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "results": [
+          {
+            "game_id": "1|בנק מרכנתיל|ל. לסטטיסטיקה",
+            "opponent": "ל. לסטטיסטיקה",
+            "points_for": 30,
+            "points_against": 32
+          },
+          {
+            "game_id": "3|בנק ירושלים|בנק מרכנתיל",
+            "opponent": "בנק ירושלים",
+            "points_for": 21,
+            "points_against": 44
+          },
+          {
+            "game_id": "4|בנק מרכנתיל|מ. המשפטים",
+            "opponent": "מ. המשפטים",
+            "points_for": 18,
+            "points_against": 32
+          },
+          {
+            "game_id": "5|בנק מרכנתיל|משרד האוצר",
+            "opponent": "משרד האוצר",
+            "points_for": 26,
+            "points_against": 53
+          },
+          {
+            "game_id": "6|בנק מרכנתיל|גשר אלנבי",
+            "opponent": "גשר אלנבי",
+            "points_for": 29,
+            "points_against": 32
+          }
+        ],
+        "win_pct": 0.0,
+        "avg_for": 24.8,
+        "avg_against": 38.6,
+        "avg_difference": -13.8,
+        "last5": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "streak": -5,
+        "next_game": "7|בנק מרכנתיל|הנהלת בתי משפט"
+      }
+    },
+    {
+      "name": "לביא רכבת הקלה",
+      "official": {
+        "games": 9,
+        "wins": 0,
+        "draws": 0,
+        "losses": 0,
+        "technical_losses": 9,
+        "points_for": 0,
+        "points_against": 180,
+        "difference": -180,
+        "league_points": 0,
+        "rank": 10
+      },
+      "professional": {
+        "played": 0,
+        "wins": 0,
+        "losses": 0,
+        "technical_wins": 0,
+        "technical_losses": 9,
+        "points_for": 0,
+        "points_against": 0,
+        "elo": null,
+        "form": [],
+        "results": [],
+        "win_pct": null,
+        "avg_for": null,
+        "avg_against": null,
+        "avg_difference": null,
+        "last5": [],
+        "streak": 0,
+        "next_game": null
+      }
+    }
+  ]
+}
