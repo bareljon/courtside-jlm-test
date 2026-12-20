@@ -1,5 +1,5 @@
 /* Self-contained public app shell. Never intercept calendar feeds or external requests. */
-const CACHE='courtside-jlm-test-shell-v1.2.2', PREFIX='courtside-jlm-test-shell-';
+const CACHE='courtside-jlm-test-shell-v1.2.3', PREFIX='courtside-jlm-test-shell-';
 const ROOT=new URL('./',self.registration.scope);
 const SHELL=new URL('index.html',ROOT).href;
 const ASSETS=['icon-192.png','icon-512.png','manifest.webmanifest'].map(p=>new URL(p,ROOT).href);

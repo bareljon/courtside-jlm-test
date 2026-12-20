@@ -3,4 +3,6 @@ Independent staging site for testing version 1.2 before publication to the produ
 
 Short game links use season/round/team slugs and preserve the exact fixture. Navigation shortcuts in public/n/ are generated from venue configuration, with an explicit map-link fallback. Venue display labels do not alter the official snapshot.
 
-Waze shortcuts now serve a user-gesture launch page with direct native app, Android intent, official web and alternative map links. No automatic install redirect. New Waze share links include ?v=2 to avoid a cached old redirect.
+Waze shortcuts now serve a user-gesture launch page with direct native app, official web and alternative map links. No automatic install redirect. New Waze share links include ?v=2 to avoid a cached old redirect.
+
+WhatsApp Waze links use the official direct HTTPS deep-link format rather than a redirect. When an installed app cannot be launched by the OS, the game preparation screen still offers the native launch-page fallback. Verified coordinates are used only for Ramot; other venues use the published street address. Existing short launch URLs remain supported.

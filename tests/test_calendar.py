@@ -50,7 +50,7 @@ class CalendarTests(unittest.TestCase):
                 params=map_url(venue,v,'waze').split('?',1)[1]
                 self.assertNotIn('http-equiv="refresh"',waze)
                 self.assertIn('waze://?'+params,waze)
-                self.assertIn('intent://?'+params+'#Intent;scheme=waze;package=com.waze;',waze)
+                self.assertNotIn('waze-android',waze)
                 self.assertIn(map_url(venue,v,'waze'),waze)
                 self.assertIn(map_url(venue,v,'google'),waze)
                 self.assertIn(map_url(venue,v,'apple'),waze)

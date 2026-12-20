@@ -41,7 +41,13 @@ assert(main().includes('מרכז פיס קהילתי – תיכון טדי קו�
 let shareURL;ctx.window.open=(u)=>{shareURL=u};
 run("navPref='waze';share12(fixture,firstTeam)");
 const shareText=new URL(shareURL).searchParams.get('text');
-assert(shareText.includes(shortURL+'\n\nניווט: '));assert(shareText.includes('/n/pisgat-w.html?v=2'));assert(shareText.includes('תיכון טדי קולק'));assert(!shareText.includes('%D7'));
+assert(shareText.includes(shortURL+'\n\nניווט: https://waze.com/ul?'));assert(shareText.includes('תיכון טדי קולק'));
+ const directWaze=new URL(shareText.split('ניווט: ')[1]);
+ assert.equal(directWaze.hostname,'waze.com');assert.equal(directWaze.searchParams.get('q'),'שדרות סיירת דוכיפת 4 ירושלים');assert.equal(directWaze.searchParams.get('navigate'),'yes');
+ assert(!shareText.includes('/n/pisgat-w.html'));
+ const gilo=d.games.find(g=>g.venue.includes('גילה')&&g.status==='pending');
+ ctx.fixture=gilo;ctx.firstTeam=gilo.home;run("share12(fixture,firstTeam)");
+ assert.equal(new URL(new URL(shareURL).searchParams.get('text').split('ניווט: ')[1]).searchParams.get('q'),'ורדינון 14 ירושלים');
 assert.equal((shareText.match(/https:\/\//g)||[]).length,2);
 assert(run("crest('מ. המשפטים')").includes('scale(1.2)'));assert(run('crest(\'מ. רוה"מ א\')').includes('scale(2.25)'));
 ctx.location.hash='#games';run('readRoute();render()');assert(main().includes('מרכז פיס קהילתי – תיכון טדי קולק'));

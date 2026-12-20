@@ -5,7 +5,7 @@ import hashlib
 SAFES="!'()*-._~"
 NAV_CODES={'waze':'w','google':'g','apple':'a'}
 def map_url(venue,v,app):
-    dest=quote(v.get('coords') or v.get('query') or venue+' ירושלים',safe='')
+    dest=quote(v.get('coords') or (v.get('wazeQuery') if app=='waze' else None) or v.get('query') or venue+' ירושלים',safe='')
     if app=='google':return 'https://www.google.com/maps/dir/?api=1&destination='+dest
     if app=='apple':return 'https://maps.apple.com/?daddr='+dest
     return 'https://waze.com/ul?'+('ll=' if v.get('coords') else 'q=')+dest+'&navigate=yes'

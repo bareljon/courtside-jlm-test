@@ -1,8 +1,7 @@
 """Build the validated public league snapshot, calendar feeds, and installable web app."""
 import argparse,base64,copy,json,re,html
 from pathlib import Path
-from urllib.parse import quote
-from calendar_feed import make_feed,slug_for,map_url,nav_url,NAV_CODES
+from calendar_feed import make_feed,slug_for,map_url,NAV_CODES
 ROOT=Path(__file__).resolve().parent
 PRODUCTION='https://bareljon.github.io/courtside-jlm-test/'
 def encode(value):
@@ -16,24 +15,18 @@ def waze_page(venue,v,base):
     web=map_url(venue,v,'waze')
     params=web.split('?',1)[1]
     native='waze://?'+params
-    # Android Chrome may accept an explicit app intent when an ordinary scheme
-    # is blocked. If it cannot open the app, return here, not to the Play Store.
-    fallback=nav_url(venue,v,'waze',base)+'#fallback'
-    intent='intent://?'+params+'#Intent;scheme=waze;package=com.waze;S.browser_fallback_url='+quote(fallback,safe='')+';end'
     return """<!doctype html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#101820"><title>ניווט – """+label+"""</title>
 <style>
-:root{color-scheme:dark;font-family:Arial,sans-serif;background:#0c141c;color:#eff5f8}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px}main{width:min(100%,440px);background:#131f2a;border:1px solid #293b49;border-radius:22px;padding:24px;box-shadow:0 12px 36px #0003}header{font-size:13px;font-weight:bold;color:#ffae59;letter-spacing:.08em}h1{margin:18px 0 6px;font-size:24px;line-height:1.35}p{line-height:1.55;margin:8px 0}.address,.note{color:#a1b3c2;font-size:14px}.actions{display:grid;gap:10px;margin-top:24px}a.btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;border-radius:12px;border:1px solid #384e60;text-decoration:none;color:#eff5f8;padding:11px 12px;font-weight:bold;background:#1a2a37}a.primary{background:#ffae59;color:#13202a;border-color:#ffae59;font-size:17px}a.btn:focus-visible{outline:3px solid #6dcde9;outline-offset:2px}.divider{height:1px;background:#293b49;margin:19px 0 12px}.secondary{display:grid;grid-template-columns:1fr 1fr;gap:8px}.web{display:block;margin-top:13px;text-align:center;color:#6dcde9;font-size:14px}.help{font-size:13px;color:#a1b3c2;margin-top:16px}.home{display:block;text-align:center;margin-top:20px;font-size:13px;color:#a1b3c2}#fallback{display:none;color:#ffae59;font-size:14px}#fallback:target{display:block}[hidden]{display:none!important}@media(prefers-color-scheme:light){:root{color-scheme:light;background:#f3f6f9;color:#192733}main{background:#fff;border-color:#d2dde4}.address,.note,.help,.home{color:#526471}.divider{background:#d2dde4}a.btn{background:#edf3f7;color:#182936;border-color:#cddbe5}a.primary{background:#ffae59;color:#172532}.web{color:#006e88}#fallback{color:#9a5412}}
+:root{color-scheme:dark;font-family:Arial,sans-serif;background:#0c141c;color:#eff5f8}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px}main{width:min(100%,440px);background:#131f2a;border:1px solid #293b49;border-radius:22px;padding:24px;box-shadow:0 12px 36px #0003}header{font-size:13px;font-weight:bold;color:#ffae59;letter-spacing:.08em}h1{margin:18px 0 6px;font-size:24px;line-height:1.35}p{line-height:1.55;margin:8px 0}.address,.note{color:#a1b3c2;font-size:14px}.actions{display:grid;gap:10px;margin-top:24px}a.btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;border-radius:12px;border:1px solid #384e60;text-decoration:none;color:#eff5f8;padding:11px 12px;font-weight:bold;background:#1a2a37}a.primary{background:#ffae59;color:#13202a;border-color:#ffae59;font-size:17px}a.btn:focus-visible{outline:3px solid #6dcde9;outline-offset:2px}.divider{height:1px;background:#293b49;margin:19px 0 12px}.secondary{display:grid;grid-template-columns:1fr 1fr;gap:8px}.web{display:block;margin-top:13px;text-align:center;color:#6dcde9;font-size:14px}.help{font-size:13px;color:#a1b3c2;margin-top:16px}.home{display:block;text-align:center;margin-top:20px;font-size:13px;color:#a1b3c2}@media(prefers-color-scheme:light){:root{color-scheme:light;background:#f3f6f9;color:#192733}main{background:#fff;border-color:#d2dde4}.address,.note,.help,.home{color:#526471}.divider{background:#d2dde4}a.btn{background:#edf3f7;color:#182936;border-color:#cddbe5}a.primary{background:#ffae59;color:#172532}.web{color:#006e88}}
 </style></head><body><main>
 <header>COURTSIDE JLM · ניווט למשחק</header><h1>"""+label+"""</h1><p class="address">"""+address+"""</p>"""+note+"""
-<p id="fallback">לא הצלחנו לפתוח את האפליקציה. נסו לפתוח את הדף בדפדפן חיצוני או לבחור אפליקציה אחרת.</p>
-<div class="actions"><a class="btn primary" id="waze-native" href='"""+esc(native)+"""'>פתיחה באפליקציית Waze</a>
-<a class="btn" id="waze-android" href='"""+esc(intent)+"""' hidden>ניסיון נוסף ל-Android</a></div>
+<div class="actions"><a class="btn primary" id="waze-native" href='"""+esc(native)+"""'>פתיחה באפליקציית Waze</a></div>
 <p class="help">אם Waze מותקנת ולא נפתחת מתוך וואטסאפ, פתחו דף זה בדפדפן Chrome או Safari דרך תפריט הדפדפן ונסו שוב.</p>
 <div class="divider"></div><p class="note">לחלופין, בחרו אפליקציית ניווט אחרת:</p>
 <div class="secondary"><a class="btn" id="google-maps" href='"""+esc(map_url(venue,v,'google'))+"""'>Google Maps</a><a class="btn" id="apple-maps" href='"""+esc(map_url(venue,v,'apple'))+"""'>Apple Maps</a></div>
 <a class="web" id="waze-web" href='"""+esc(web)+"""'>פתיחה דרך אתר Waze</a><a class="home" href="../">חזרה ל-Courtside JLM</a>
-</main><script>if(/Android/i.test(navigator.userAgent))document.getElementById('waze-android').hidden=false;</script></body></html>"""
+</main></body></html>"""
 def build(out=ROOT/'public'/'index.html',base=PRODUCTION):
     out=Path(out)
     if not base.endswith('/'):base+='/'
@@ -58,7 +51,7 @@ def build(out=ROOT/'public'/'index.html',base=PRODUCTION):
         if v.get('coords'):
             lat,lon=map(float,v['coords'].split(','))
             if not (-90<=lat<=90 and -180<=lon<=180):raise ValueError('Invalid venue coordinates')
-        public['venues'][venue]={k:v[k] for k in ('address','query','verifiedAddress','label','slug','coords','navNote') if k in v}
+        public['venues'][venue]={k:v[k] for k in ('address','query','verifiedAddress','label','slug','coords','navNote','wazeQuery') if k in v}
     template=(ROOT/'template.html').read_text(encoding='utf-8')
     for marker,content in [('__LEAGUE_JSON__',encode(data)),('__PRESENTATION_JSON__',encode(public)),('__UX_CSS__',(ROOT/'ux.css').read_text(encoding='utf-8')),('__UX_JS__',(ROOT/'ux.js').read_text(encoding='utf-8'))]:
         if template.count(marker)!=1:raise ValueError('Invalid template marker '+marker)
