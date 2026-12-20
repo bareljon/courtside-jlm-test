@@ -1,0 +1,58 @@
+/* Real Chromium integration test, no deployment or external navigation. */
+const {chromium}=require('playwright'),assert=require('assert'),fs=require('fs'),path=require('path'),http=require('http');
+const root=path.resolve(process.env.TEST_PUBLIC||'public'), d=JSON.parse(fs.readFileSync('data/league.json','utf8'));
+const team='משרד החוץ',pending=d.games.filter(g=>g.status==='pending'&&[g.home,g.away].includes(team)).length;
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.webmanifest':'application/manifest+json','.png':'image/png','.ics':'text/calendar; charset=utf-8'};
+const server=http.createServer((req,res)=>{
+  const rel=new URL(req.url,'http://localhost').pathname.replace(/^\/+/,''),f=path.resolve(root,rel||'index.html');
+  if(!f.startsWith(root+path.sep)){res.writeHead(403);return res.end()}
+  try{const bytes=fs.readFileSync(f);res.writeHead(200,{'Content-Type':mime[path.extname(f)]||'application/octet-stream'});res.end(bytes)}catch{res.writeHead(404);res.end('Not found')}
+});
+(async()=>{
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const url='http://127.0.0.1:'+server.address().port+'/';
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_BIN||undefined,args:['--no-sandbox','--disable-dev-shm-usage']});
+ try{
+  for(const width of [1440,390,360]){
+   const context=await browser.newContext({viewport:{width,height:900},acceptDownloads:true});
+   const pg=await context.newPage(),errors=[];pg.on('pageerror',e=>errors.push(e.message));
+   await pg.goto(url);await pg.waitForSelector('main h1');
+   assert((await pg.locator('main h1').innerText()).includes(team));
+   const fits=()=>pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
+   assert(await fits(),'home overflow '+width);
+   if(process.env.SCREENSHOTS){fs.mkdirSync(process.env.SCREENSHOTS,{recursive:true});await pg.screenshot({path:path.join(process.env.SCREENSHOTS,'home-'+width+'.png')})}
+   if(pending){
+    await pg.locator('.hero [data-calendar]').click();await pg.waitForSelector('dialog[open]');
+    await pg.locator('input[value=future]').check();assert((await pg.locator('#downloadIcs').innerText()).includes(String(pending)));
+    if(process.env.SCREENSHOTS)await pg.screenshot({path:path.join(process.env.SCREENSHOTS,'cal-'+width+'.png')});
+    let [download]=await Promise.all([pg.waitForEvent('download'),pg.locator('#downloadIcs').click()]);let bytes=fs.readFileSync(await download.path(),'utf8');
+    assert.equal((bytes.match(/BEGIN:VEVENT/g)||[]).length,pending);assert(bytes.includes('TRIGGER:-PT90M'));
+    await pg.locator('[data-cal-mode=subscribe]').click();assert((await pg.locator('#feedURL').inputValue()).includes('calendar/mfa.ics'));
+    await pg.locator('#closeModal').click();await pg.locator('.hero [data-nav]').click();assert(await pg.locator('.map-link').count()===3);
+    await pg.locator('#navSelect').selectOption('google');assert((await pg.locator('.map-link').first().innerText()).includes('Google Maps'));
+    await pg.locator('#closeModal').click();
+    await pg.locator('.hero [data-match]').click();await pg.waitForFunction(()=>location.hash.includes('match=')&&document.querySelector('main h1')?.textContent.includes('הכנה למשחק'));
+    assert((await pg.locator('main h1').innerText()).includes('הכנה למשחק'));
+   }
+   await pg.locator('[aria-label="העדפות משתמש"]').click();
+   await pg.locator('#prefReminder').selectOption('60');if(process.env.SCREENSHOTS)await pg.screenshot({path:path.join(process.env.SCREENSHOTS,'settings-'+width+'.png')});
+   await pg.locator('#closeModal').click();
+   await pg.locator('[data-page=games]').first().click();await pg.waitForSelector('#filter-team');
+   await pg.locator('#filter-team').selectOption(team);await pg.locator('#filter-status').selectOption('pending');
+   assert.equal(await pg.locator('.game').count(),pending);
+   await pg.locator('[data-page=standings]').first().click();await pg.waitForSelector('table');await pg.locator('[data-mode=pro]').click();
+   assert.equal(await pg.locator('tbody tr').count(),d.teams.length);assert(await fits(),'standings overflow '+width);
+   await pg.locator('[data-page=team]').first().click();await pg.waitForSelector('#select-team');
+   await pg.locator('#theme').click();assert.equal(await pg.locator('html').getAttribute('data-theme'),'light');assert(await fits(),'team overflow '+width);
+   await pg.locator('[data-page=home]').first().click();await pg.waitForSelector('main h1');
+   if(process.env.SCREENSHOTS)await pg.screenshot({path:path.join(process.env.SCREENSHOTS,'light-'+width+'.png')});
+   assert(!errors.length,errors.join('\n'));
+   const feed=await pg.request.get(url+'calendar/mfa.ics');assert(feed.ok());assert((await feed.text()).includes('BEGIN:VCALENDAR'));
+   const manifest=await (await pg.request.get(url+'manifest.webmanifest')).json();assert.equal(manifest.display,'standalone');
+   await pg.evaluate(()=>navigator.serviceWorker.ready);
+   await pg.reload();await pg.waitForFunction(()=>navigator.serviceWorker.controller!==null);
+   await context.setOffline(true);await pg.reload();await pg.waitForSelector('main h1');assert((await pg.locator('main h1').innerText()).includes(team));await context.setOffline(false);
+   await context.close();console.log('PASS real browser '+width+'px, calendar, navigation, responsive screens, manifest, service worker, offline');
+  }
+ }finally{await browser.close();server.close()}
+})().catch(e=>{console.error(e);server.close();process.exitCode=1});
