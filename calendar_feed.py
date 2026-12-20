@@ -10,7 +10,7 @@ def map_url(venue,v,app):
     if app=='apple':return 'https://maps.apple.com/?daddr='+dest
     return 'https://waze.com/ul?'+('ll=' if v.get('coords') else 'q=')+dest+'&navigate=yes'
 def nav_url(venue,v,app,base_url):
-    return base_url+'n/'+v['slug']+'-'+NAV_CODES[app]+'.html' if v.get('slug') else map_url(venue,v,app)
+    return base_url+'n/'+v['slug']+'-'+NAV_CODES[app]+'.html'+('?v=2' if app=='waze' else '') if v.get('slug') else map_url(venue,v,app)
 def match_url(snapshot,config,g,team,base_url):
     def slug(n):return config['teams'].get(n,{}).get('slug',slug_for(n))
     return base_url+'#g/'+snapshot['season'].split('-')[0]+'/'+str(g['round'])+'/'+slug(team)+'/'+slug(other(g,team))

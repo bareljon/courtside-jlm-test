@@ -63,6 +63,16 @@ const server=http.createServer((req,res)=>{
    await pg.locator('[data-page=home]').first().click();await pg.waitForSelector('main h1');
    if(process.env.SCREENSHOTS)await pg.screenshot({path:path.join(process.env.SCREENSHOTS,'light-'+width+'.png')});
    assert(!errors.length,errors.join('\n'));
+   const launcher=await context.newPage();
+   const launcherResponse=await launcher.goto(url+'n/gilo-w.html?v=2');
+   assert(launcherResponse.ok());assert((await launcher.locator('h1').innerText()).includes('גילה'));
+   assert((await launcher.locator('#waze-native').getAttribute('href')).startsWith('waze://?q='));
+   assert((await launcher.locator('#waze-android').getAttribute('href')).includes('package=com.waze;'));
+   assert((await launcher.locator('#google-maps').getAttribute('href')).startsWith('https://www.google.com/maps/dir/'));
+   assert.equal(await launcher.locator('meta[http-equiv="refresh"]').count(),0);
+   assert.equal(await launcher.url(),url+'n/gilo-w.html?v=2');
+   assert(await launcher.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'launcher overflow '+width);
+   await launcher.close();
    const feed=await pg.request.get(url+'calendar/mfa.ics');assert(feed.ok());assert((await feed.text()).includes('BEGIN:VCALENDAR'));
    const manifest=await (await pg.request.get(url+'manifest.webmanifest')).json();assert.equal(manifest.display,'standalone');
    await pg.evaluate(()=>navigator.serviceWorker.ready);

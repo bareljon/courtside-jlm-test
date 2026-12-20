@@ -2,7 +2,7 @@ import copy,json,re,tempfile,unittest
 from pathlib import Path
 from urllib.parse import unquote
 from html import unescape
-from calendar_feed import make_feed,map_url,match_url
+from calendar_feed import make_feed,map_url,match_url,nav_url
 from build import build,PRODUCTION
 ROOT=Path(__file__).resolve().parents[1]
 D=json.loads((ROOT/'data/league.json').read_text())
@@ -45,6 +45,16 @@ class CalendarTests(unittest.TestCase):
                 nav=unescape((root/'n'/('ramot-'+code+'.html')).read_text())
                 self.assertIn(map_url('מתנ"ס רמות',C['venues']['מתנ"ס רמות'],app),nav)
                 self.assertIn('31.814139,35.194675',unquote(nav))
+            for venue,v in C['venues'].items():
+                waze=unescape((root/'n'/(v['slug']+'-w.html')).read_text())
+                params=map_url(venue,v,'waze').split('?',1)[1]
+                self.assertNotIn('http-equiv="refresh"',waze)
+                self.assertIn('waze://?'+params,waze)
+                self.assertIn('intent://?'+params+'#Intent;scheme=waze;package=com.waze;',waze)
+                self.assertIn(map_url(venue,v,'waze'),waze)
+                self.assertIn(map_url(venue,v,'google'),waze)
+                self.assertIn(map_url(venue,v,'apple'),waze)
+                self.assertIn('?v=2',nav_url(venue,v,'waze','http://localhost:8765/'))
             g=next(g for g in D['games'] if g['round']==11 and TEAM in (g['home'],g['away']))
             feed=unfold((root/'calendar'/'mfa.ics').read_bytes())
             self.assertIn('URL:'+match_url(D,C,g,TEAM,'http://localhost:8765/'),feed)

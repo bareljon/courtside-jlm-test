@@ -41,7 +41,7 @@ assert(main().includes('מרכז פיס קהילתי – תיכון טדי קו�
 let shareURL;ctx.window.open=(u)=>{shareURL=u};
 run("navPref='waze';share12(fixture,firstTeam)");
 const shareText=new URL(shareURL).searchParams.get('text');
-assert(shareText.includes(shortURL));assert(shareText.includes('/n/pisgat-w.html'));assert(shareText.includes('תיכון טדי קולק'));assert(!shareText.includes('%D7'));
+assert(shareText.includes(shortURL+'\n\nניווט: '));assert(shareText.includes('/n/pisgat-w.html?v=2'));assert(shareText.includes('תיכון טדי קולק'));assert(!shareText.includes('%D7'));
 assert.equal((shareText.match(/https:\/\//g)||[]).length,2);
 assert(run("crest('מ. המשפטים')").includes('scale(1.2)'));assert(run('crest(\'מ. רוה"מ א\')').includes('scale(2.25)'));
 ctx.location.hash='#games';run('readRoute();render()');assert(main().includes('מרכז פיס קהילתי – תיכון טדי קולק'));
