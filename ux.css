@@ -8,3 +8,6 @@ dialog{padding:0;background:var(--panel);color:var(--text);border:1px solid var(
 .mini-team{display:flex;align-items:center;gap:7px}.mini-crest{display:inline-grid;place-items:center;vertical-align:middle;width:26px;height:26px;flex:0 0 26px;background:#f7f9fc;border-radius:6px;overflow:hidden;padding:3px;color:var(--accent2)}.mini-crest img{width:100%;height:100%;object-fit:contain}.mini-crest.mini-dark{background:#142432}.mini-crest.mini-fallback{background:var(--panel2);font-size:10px;border:1px solid var(--line)}.matrix th .mini-crest{width:31px;height:31px}.venue-row .address-note{color:var(--tech)}.modal-foot button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:760px){.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;overflow:visible;padding:0 6px}.nav button{white-space:normal;line-height:1.2;padding:8px 4px;min-height:42px;text-align:center;font-size:12px;overflow-wrap:normal}.nav button[data-page="games"]{line-height:1.04}}
 .offline-indicator{background:var(--panel2);border-bottom:1px solid var(--line);color:var(--tech);font-size:12px;padding:7px;text-align:center}.offline-indicator[hidden]{display:none}
+
+/* Expand employer artwork containing oversized internal white margins. */
+.crest.has-logo:has(img[style]){padding:4px}.mini-crest:has(img[style]){padding:1px}

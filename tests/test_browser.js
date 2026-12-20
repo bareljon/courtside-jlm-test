@@ -34,6 +34,22 @@ const server=http.createServer((req,res)=>{
     await pg.locator('.hero [data-match]').click();await pg.waitForFunction(()=>location.hash.includes('match=')&&document.querySelector('main h1')?.textContent.includes('הכנה למשחק'));
     assert((await pg.locator('main h1').innerText()).includes('הכנה למשחק'));
    }
+   const example=d.games.find(g=>g.round===11&&[g.home,g.away].includes(team)&&g.venue.includes('פסגת'));
+   if(example){
+    const short=await pg.evaluate(g=>matchURL(g,'משרד החוץ'),example);
+    await pg.goto(url+new URL(short).hash);
+    await pg.waitForFunction(g=>matchFocus===g.id&&document.querySelector('main h1')?.textContent==='הכנה למשחק',example);
+    assert((await pg.locator('main').innerText()).includes('מרכז פיס קהילתי – תיכון טדי קולק'));
+    const img=pg.locator('.crest img[alt*="המשפטים"]').first();assert(await img.count());assert((await img.getAttribute('style')).includes('scale(1.2)'));
+    if(process.env.SCREENSHOTS)await pg.screenshot({path:path.join(process.env.SCREENSHOTS,'compare-justice-'+width+'.png')});
+    const pmo=d.games.find(g=>g.round===11&&[g.home,g.away].includes('מ. רוה"מ א'));
+    if(pmo){
+      const pmoShort=await pg.evaluate(g=>matchURL(g,g.home),pmo);
+      await pg.goto(url+new URL(pmoShort).hash);
+      await pg.waitForFunction(g=>matchFocus===g.id&&document.querySelector('.crest img[alt*="רוה"]'),pmo);
+      if(process.env.SCREENSHOTS)await pg.screenshot({path:path.join(process.env.SCREENSHOTS,'compare-pmo-'+width+'.png')});
+    }
+   }
    await pg.locator('[aria-label="העדפות משתמש"]').click();
    await pg.locator('#prefReminder').selectOption('60');if(process.env.SCREENSHOTS)await pg.screenshot({path:path.join(process.env.SCREENSHOTS,'settings-'+width+'.png')});
    await pg.locator('#closeModal').click();

@@ -3,6 +3,17 @@ from datetime import datetime,timezone
 from urllib.parse import quote,urlencode
 import hashlib
 SAFES="!'()*-._~"
+NAV_CODES={'waze':'w','google':'g','apple':'a'}
+def map_url(venue,v,app):
+    dest=quote(v.get('coords') or v.get('query') or venue+' ירושלים',safe='')
+    if app=='google':return 'https://www.google.com/maps/dir/?api=1&destination='+dest
+    if app=='apple':return 'https://maps.apple.com/?daddr='+dest
+    return 'https://waze.com/ul?'+('ll=' if v.get('coords') else 'q=')+dest+'&navigate=yes'
+def nav_url(venue,v,app,base_url):
+    return base_url+'n/'+v['slug']+'-'+NAV_CODES[app]+'.html' if v.get('slug') else map_url(venue,v,app)
+def match_url(snapshot,config,g,team,base_url):
+    def slug(n):return config['teams'].get(n,{}).get('slug',slug_for(n))
+    return base_url+'#g/'+snapshot['season'].split('-')[0]+'/'+str(g['round'])+'/'+slug(team)+'/'+slug(other(g,team))
 def slug_for(team):
     return 'team-'+hashlib.sha256(team.encode()).hexdigest()[:12]
 def stamp(dt):
@@ -25,12 +36,12 @@ def make_feed(snapshot,config,team,base_url):
     lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Courtside JLM//League//HE','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:'+escape(team+' · Courtside JLM TEST'),'X-WR-TIMEZONE:Asia/Jerusalem']
     for g in games:
         v=config['venues'].get(g['venue'],{})
-        dest=quote(v.get('query',g['venue']+' ירושלים'),safe='')
-        links=base_url+'#compare?'+urlencode({'a':team,'b':other(g,team),'match':g['id']})
-        desc='הכנה למשחק: '+links+'\nניווט ב-Waze: https://waze.com/ul?q='+dest+'&navigate=yes\nGoogle Maps: https://www.google.com/maps/dir/?api=1&destination='+dest+'\nמקור: '+snapshot['source_url']
+        links=match_url(snapshot,config,g,team,base_url)
+        desc='הכנה למשחק: '+links+'\nניווט ב-Waze: '+nav_url(g['venue'],v,'waze',base_url)+'\nGoogle Maps: '+nav_url(g['venue'],v,'google',base_url)+'\nApple Maps: '+nav_url(g['venue'],v,'apple',base_url)+'\nמקור: '+snapshot['source_url']
+        if v.get('navNote'):desc+='\n'+v['navNote']
         if not v.get('verifiedAddress'):desc+='\nכתובת מדויקת של הכניסה לאולם טרם אומתה.'
         title='[בדיקה] מחזור #'+str(g['round'])+' - '+('משה"ח' if team=='משרד החוץ' else team)+' נגד '+other(g,team)
-        lines.extend(['BEGIN:VEVENT','UID:'+quote(g['id'],safe=SAFES)+'@courtside-jlm-test','DTSTAMP:'+stamp(snapshot['captured_at']),'DTSTART:'+stamp(g['datetime']),'SUMMARY:'+escape(title),'LOCATION:'+escape(g['venue']+' · '+v.get('address',g['venue']+', ירושלים')),'DESCRIPTION:'+escape(desc),'URL:'+links,'STATUS:CONFIRMED'])
+        lines.extend(['BEGIN:VEVENT','UID:'+quote(g['id'],safe=SAFES)+'@courtside-jlm-test','DTSTAMP:'+stamp(snapshot['captured_at']),'DTSTART:'+stamp(g['datetime']),'SUMMARY:'+escape(title),'LOCATION:'+escape(v.get('label',g['venue'])+' · '+v.get('address',g['venue']+', ירושלים')),'DESCRIPTION:'+escape(desc),'URL:'+links,'STATUS:CONFIRMED'])
         if g['status']=='pending':
             lines.extend(['BEGIN:VALARM','TRIGGER:-PT90M','ACTION:DISPLAY','DESCRIPTION:'+escape(title),'END:VALARM'])
         lines.append('END:VEVENT')

@@ -21,3 +21,29 @@ for(const g of meetings){ctx.location.hash='#compare?'+new URLSearchParams({a:'�
 for(const pg of ['home','games','standings','team','compare']){ctx.location.hash='#'+pg;run('readRoute();render()');assert(main().length>1000,pg)}
 ctx.location.hash='#standings';run("readRoute();standMode='pro';render();theme='light';render()");assert.equal(doc.documentElement.dataset.theme,'light');
 console.log('PASS calendar, preferences, navigation, exact fixture IDs, all five screens.');
+// Every fixture and both perspectives resolve through the shortened deep links.
+for(const g of d.games)for(const n of [g.home,g.away]){
+ ctx.fixture=g;ctx.firstTeam=n;
+ const u=new URL(run('matchURL(fixture,firstTeam)'));
+ assert(u.hash.startsWith('#g/'));assert(!u.hash.includes('%'));assert(u.href.length<125);
+ ctx.location.hash=u.hash;run('readRoute();render()');
+ assert.equal(run('matchFocus'),g.id);assert.equal(run('A'),n);
+}
+const ramot=d.games.find(g=>g.venue.includes('רמות')),pisgat=d.games.find(g=>g.venue.includes('פסגת')&&g.round===11&&[g.home,g.away].includes('משרד החוץ'));
+ctx.fixture=ramot;for(const app of ['waze','google','apple']){
+ ctx.app=app;assert(decodeURIComponent(run('mapURL(fixture,app)')).includes('31.814139,35.194675'));
+ assert(run('shortNavURL(fixture,app)').includes('/n/ramot-'));
+}
+ctx.fixture=pisgat;ctx.firstTeam='משרד החוץ';
+const shortURL=run('matchURL(fixture,firstTeam)');
+ctx.location.hash=new URL(shortURL).hash;run('readRoute();render()');
+assert(main().includes('מרכז פיס קהילתי – תיכון טדי קולק'));
+let shareURL;ctx.window.open=(u)=>{shareURL=u};
+run("navPref='waze';share12(fixture,firstTeam)");
+const shareText=new URL(shareURL).searchParams.get('text');
+assert(shareText.includes(shortURL));assert(shareText.includes('/n/pisgat-w.html'));assert(shareText.includes('תיכון טדי קולק'));assert(!shareText.includes('%D7'));
+assert.equal((shareText.match(/https:\/\//g)||[]).length,2);
+assert(run("crest('מ. המשפטים')").includes('scale(1.2)'));assert(run('crest(\'מ. רוה"מ א\')').includes('scale(2.25)'));
+ctx.location.hash='#games';run('readRoute();render()');assert(main().includes('מרכז פיס קהילתי – תיכון טדי קולק'));
+console.log('PASS short links for all fixtures, shortened shared message, navigation coordinates, venue display and expanded logos.');
+
