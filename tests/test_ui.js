@@ -94,8 +94,8 @@ ctx.mockGames=[
  mock('future',a,o,8,null,null,'pending')
 ];ctx.aa=a;ctx.bb=b;ctx.oo=o;
 const rows=JSON.parse(run('JSON.stringify(commonRows(aa,bb,"recent",mockGames))'));
-assert.equal(rows[0].opp,o2);assert.equal(rows[1].x.main.id,'x2');assert.deepEqual(rows[1].x.extra.map(g=>g.id),['x3','x1']);
-assert.equal(rows[1].y.main.id,'y2');assert.deepEqual(rows[1].y.extra.map(g=>g.id),['y1']);
+assert.equal(rows[0].opp,o);assert.equal(rows[1].opp,o2);assert.equal(rows[0].x.main.id,'x2');assert.deepEqual(rows[0].x.extra.map(g=>g.id),['x3','x1']);
+assert.equal(rows[0].y.main.id,'y2');assert.deepEqual(rows[0].y.extra.map(g=>g.id),['y1']);
 const ranks=JSON.parse(run('JSON.stringify(commonRows(aa,bb,"rank",mockGames).map(r=>byName[r.opp].official.rank))'));
 assert.deepEqual(ranks,[...ranks].sort((x,y)=>x-y));
 const commonHtml=run('commonResults(aa,bb,"rank",mockGames)');
