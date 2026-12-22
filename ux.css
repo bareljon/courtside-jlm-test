@@ -65,3 +65,25 @@ html[data-header-mode=compact] .header .brand .subbrand{font-size:11px;margin-to
   html[data-header-mode=compact] .header .header-inner{padding:8px 6px;gap:4px}
 }
 @media(prefers-reduced-motion:reduce){.header .header-inner{transition:none}}
+
+
+/* 1.2.1: outcome badges and compact common-opponent history. */
+.perspective-score{font-weight:800;white-space:nowrap}
+.common-filter{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:0 0 10px;color:var(--muted);font-size:12px}
+.common-filter select{font-size:12px;max-width:100%;padding:7px 9px}
+.common-table{width:100%;table-layout:fixed;min-width:0}
+.common-table th,.common-table td{padding:9px 5px;white-space:normal;overflow-wrap:anywhere;vertical-align:middle}
+.common-table th:first-child{width:35%}
+.common-opponent{display:flex;align-items:center;gap:3px}
+.common-opponent .team-link{white-space:normal;text-align:right;line-height:1.4;min-width:0;padding:3px}
+.common-toggle{flex:0 0 auto;background:transparent;color:var(--accent2);border:1px solid var(--line);border-radius:6px;padding:4px;min-width:26px;min-height:28px}
+.common-triangle{display:block;transition:transform .15s}
+.common-toggle[aria-expanded="true"] .common-triangle{transform:rotate(-90deg)}
+.common-score{display:flex;flex-direction:column;align-items:center;gap:3px}
+.common-score .status{font-size:10px;padding:3px 4px;white-space:normal;justify-content:center;line-height:1.25}
+.common-round,.common-more{display:block;color:var(--muted);font-size:10px;line-height:1.35}
+.common-extra[hidden]{display:none!important}
+.common-extra{background:var(--panel2)}
+.common-extra-label,.common-missing{color:var(--muted)}
+.common-extra-label{font-size:11px;padding-inline-start:14px!important}
+@media(max-width:400px){.common-table th,.common-table td{padding:7px 3px}.common-filter{justify-content:space-between}.common-table th:first-child{width:34%}.common-toggle{min-width:23px;padding:3px}.common-score .status{font-size:10px}}

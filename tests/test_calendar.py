@@ -1,8 +1,9 @@
 import copy,json,re,struct,tempfile,unittest
 from pathlib import Path
+from datetime import datetime,timedelta
 from urllib.parse import unquote
 from html import unescape
-from calendar_feed import make_feed,map_url,match_url,nav_url
+from calendar_feed import make_feed,map_url,match_url,nav_url,location,escape,stamp,end_stamp
 from build import build,PRODUCTION
 ROOT=Path(__file__).resolve().parents[1]
 D=json.loads((ROOT/'data/league.json').read_text())
@@ -19,6 +20,16 @@ class CalendarTests(unittest.TestCase):
         self.assertTrue(all(len(row)<=75 for row in b.split(b'\r\n')))
         self.assertTrue(all('#g/' in x for x in lines if x.startswith('URL:')))
         self.assertTrue(all('מקור:' in x and '/n/' in x for x in lines if x.startswith('DESCRIPTION:') and 'הכנה למשחק' in x))
+        events=b.decode().replace('\r\n ','').split('BEGIN:VEVENT')[1:]
+        for event in events:
+            fields=dict(line.split(':',1) for line in event.split('\r\n') if ':' in line and not line.startswith('TRIGGER'))
+            uid=unquote(fields['UID']).split('@courtside-jlm-test')[0]
+            g=next(g for g in expected if g['id']==uid)
+            start=datetime.strptime(fields['DTSTART'],'%Y%m%dT%H%M%SZ')
+            end=datetime.strptime(fields['DTEND'],'%Y%m%dT%H%M%SZ')
+            self.assertEqual(fields['DTSTART'],stamp(g['datetime']))
+            self.assertEqual(end-start,timedelta(hours=1))
+            self.assertEqual(fields['LOCATION'],escape(location(g['venue'],C['venues'].get(g['venue'],{}))))
         ids=[unquote(x.split(':',1)[1]).split('@courtside-jlm-test')[0] for x in lines if x.startswith('UID:')]
         self.assertEqual(set(ids),{g['id'] for g in expected})
     def test_stable_uid_when_time_changes(self):
@@ -29,6 +40,10 @@ class CalendarTests(unittest.TestCase):
         get_uid=lambda seq:sorted(x for x in seq if x.startswith('UID:'))
         self.assertEqual(get_uid(old),get_uid(new))
         self.assertIn('DTSTART:20280102T193000Z',new)
+        self.assertIn('DTEND:20280102T203000Z',new)
+    def test_end_across_midnight_and_dst(self):
+        self.assertEqual(end_stamp('2027-01-01T23:30:00+02:00'),'20270101T223000Z')
+        self.assertEqual(end_stamp('2027-03-26T01:30:00+02:00'),'20270326T003000Z')
     def test_public_build(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);cfg=build(root/'index.html','http://localhost:8765/')

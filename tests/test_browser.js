@@ -58,6 +58,35 @@ const server=http.createServer((req,res)=>{
     await pg.locator('#closeModal').click();
     await pg.locator('.hero [data-match]').click();await pg.waitForFunction(()=>location.hash.includes('match=')&&document.querySelector('main h1')?.textContent.includes('הכנה למשחק'));
     assert((await pg.locator('main h1').innerText()).includes('הכנה למשחק'));
+    const common=pg.locator('#common-results');
+    assert(await common.count()===1);
+    assert(await pg.locator('#common-order').count()===1);
+    await pg.locator('#common-order').selectOption('rank');
+    assert(await fits(),'common table overflow '+width);
+    // Restore actual HTML after exercising only synthetic repeat encounters.
+    const previousHTML=await common.innerHTML();
+    const synthetic=await pg.evaluate(()=>{
+      const a=A,b=B,o=teamNames.find(n=>![a,b].includes(n));
+      const mock=(id,home,away,round,home_score,away_score,status='played')=>({id,home,away,round,home_score,away_score,status,datetime:'2027-01-0'+round+'T20:30:00+02:00'});
+      return commonResults(a,b,'recent',[mock('a1',a,o,1,34,43),mock('a2',a,o,2,45,33),mock('a3',a,o,3,0,20,'technical'),mock('b1',b,o,1,30,40),mock('b2',b,o,2,20,0,'technical')]);
+    });
+    await common.evaluate((e,html)=>e.innerHTML=html,synthetic);
+    const toggle=common.locator('[data-common-toggle]');
+    assert.equal(await toggle.count(),1);
+    assert.equal(await common.locator('tbody.common-main [data-fixture]').count(),2);
+    assert.equal(await common.locator('tbody.common-extra').isVisible(),false);
+    await toggle.click();assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+    assert(await common.locator('tbody.common-extra').isVisible());
+    assert.equal(await common.locator('[data-fixture="a2"]').count(),1);
+    assert.equal(await common.locator('[data-fixture="b1"]').count(),1);
+    assert.equal(await common.locator('tbody.common-extra [data-fixture]').count(),3);
+    assert(await common.getByText('הפסד טכני',{exact:false}).isVisible());
+    assert(await common.getByText('ניצחון טכני',{exact:false}).isVisible());
+    assert(await fits(),'expanded common table overflow '+width);
+    if(process.env.SCREENSHOTS)await common.screenshot({path:path.join(process.env.SCREENSHOTS,'common-expanded-'+width+'.png')});
+    await toggle.click();assert(!await common.locator('tbody.common-extra').isVisible());
+    await common.evaluate((e,html)=>e.innerHTML=html,previousHTML);
+
    }
    const example=d.games.find(g=>g.round===11&&[g.home,g.away].includes(team)&&g.venue.includes('פסגת'));
    if(example){

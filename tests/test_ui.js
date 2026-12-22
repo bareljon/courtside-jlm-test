@@ -41,7 +41,7 @@ assert(main().includes('מרכז פיס קהילתי – תיכון טדי קו�
 let shareURL;ctx.window.open=(u)=>{shareURL=u};
 run("navPref='waze';share12(fixture,firstTeam)");
 const shareText=new URL(shareURL).searchParams.get('text');
-assert(shareText.includes(shortURL+'\n\nניווט: https://waze.com/ul?'));assert(shareText.includes('תיכון טדי קולק'));
+assert(shareText.includes('📊 הכנה למשחק: '+shortURL+'\n\n🧭 ניווט: https://waze.com/ul?'));assert(shareText.includes('תיכון טדי קולק'));
  const directWaze=new URL(shareText.split('ניווט: ')[1]);
  assert.equal(directWaze.hostname,'waze.com');assert.equal(directWaze.searchParams.get('q'),'שדרות סיירת דוכיפת 4 ירושלים');assert.equal(directWaze.searchParams.get('navigate'),'yes');
  assert(!shareText.includes('/n/pisgat-w.html'));
@@ -58,3 +58,49 @@ ctx.window.scrollY=180;run('syncHeaderC1()');assert.equal(doc.documentElement.da
 ctx.window.scrollY=65;run('syncHeaderC1()');assert.equal(doc.documentElement.dataset.headerMode,'compact');
 ctx.window.scrollY=0;run('syncHeaderC1()');assert.equal(doc.documentElement.dataset.headerMode,'full');
 console.log('PASS C1 header scroll thresholds and theme preferences.');
+
+
+// v1.2.1: all calendar scopes contain timed one-hour events and a structured venue + street LOCATION.
+const assertCalendar=(text,expected)=>{
+ const events=text.replace(/\r\n /g,'').match(/BEGIN:VEVENT[\s\S]*?END:VEVENT/g)||[];
+ assert.equal(events.length,expected.length);
+ const parseStamp=v=>Date.parse(v.replace(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/,'$1-$2-$3T$4:$5:$6Z'));
+ for(const e of events){
+  const value=k=>e.match(new RegExp('(?:^|\r\n)'+k+':([^\r\n]+)'))?.[1];
+  const id=decodeURIComponent(value('UID').split('@')[0]),g=expected.find(v=>v.id===id);
+  assert(g);assert.equal(parseStamp(value('DTSTART')),Date.parse(g.datetime));
+  assert.equal(parseStamp(value('DTEND'))-parseStamp(value('DTSTART')),3600000);
+  ctx.fixture=g;
+  assert.equal(value('LOCATION'),run('iEsc(calendarLocation(fixture))'));
+  assert(value('DESCRIPTION').includes('ניווט'));
+ }
+};
+run('openCalendar("משרד החוץ",null)');
+for(const scope of ['future','season']){
+ run('calendarState.scope="'+scope+'"');
+ assertCalendar(run('makeICS()'),d.games.filter(g=>[g.home,g.away].includes('משרד החוץ')&&(scope==='future'?g.status==='pending':['played','pending'].includes(g.status))));
+}
+ctx.fixture=pisgat;run('openCalendar("משרד החוץ",fixture)');assertCalendar(run('makeICS()'),[pisgat]);
+assert(modal().includes('20:30–21:30')||modal().includes(run('tm(fixture)+"–"+timeF.format(gameEnd(fixture))')));
+assert(shareText.includes('📊 הכנה למשחק: ')&&shareText.includes('\n\n🧭 ניווט: '));
+
+// Synthetic repeat encounters are used only in tests, never in public league data.
+const a='משרד החוץ', b='ל. לסטטיסטיקה', o='משרד האוצר', o2='גשר אלנבי';
+const mock=(id,home,away,round,home_score,away_score,status='played')=>({id,home,away,round,home_score,away_score,status,datetime:'2027-01-'+String(round).padStart(2,'0')+'T20:30:00+02:00'});
+ctx.mockGames=[
+ mock('x1',o,a,1,35,28),mock('x2',a,o,2,46,32),mock('x3',a,o,6,20,0,'technical'),
+ mock('y1',b,o,3,42,29),mock('y2',o,b,4,43,30),
+ mock('x4',a,o2,5,0,20,'technical'),mock('y3',b,o2,7,20,0,'technical'),
+ mock('future',a,o,8,null,null,'pending')
+];ctx.aa=a;ctx.bb=b;ctx.oo=o;
+const rows=JSON.parse(run('JSON.stringify(commonRows(aa,bb,"recent",mockGames))'));
+assert.equal(rows[0].opp,o2);assert.equal(rows[1].x.main.id,'x2');assert.deepEqual(rows[1].x.extra.map(g=>g.id),['x3','x1']);
+assert.equal(rows[1].y.main.id,'y2');assert.deepEqual(rows[1].y.extra.map(g=>g.id),['y1']);
+const ranks=JSON.parse(run('JSON.stringify(commonRows(aa,bb,"rank",mockGames).map(r=>byName[r.opp].official.rank))'));
+assert.deepEqual(ranks,[...ranks].sort((x,y)=>x-y));
+const commonHtml=run('commonResults(aa,bb,"rank",mockGames)');
+for(const g of ctx.mockGames){const hits=commonHtml.split('data-fixture="'+g.id+'"').length-1;assert.equal(hits,g.status==='pending'?0:1,g.id+' appears exactly once')}
+assert(commonHtml.includes('ניצחון טכני'));assert(commonHtml.includes('הפסד טכני'));assert(commonHtml.includes('class="common-extra"'));assert(commonHtml.includes('hidden'));assert(commonHtml.includes('aria-expanded="false"'));
+assert(!commonHtml.includes('winner-score'));
+assert.equal(run('commonRows(aa,bb,"recent",[])').length,0);
+console.log('PASS v1.2.1 one-hour calendars, location, WhatsApp, common results sorting, technical fixtures, and no duplicates.');

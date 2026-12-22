@@ -10,3 +10,6 @@ WhatsApp Waze links use the official direct HTTPS deep-link format rather than a
 D1 is the approved app brand. The generated icon payloads in pwa/icons.json include standard, separate maskable, Apple touch and 32px favicon artwork. The build preserves legacy icon paths; the staging app keeps its TEST title for identification.
 
 C1 header: expanded brand at the top (96px mobile, 108px desktop), compact 40px logo after scrolling 120px, restored within 24px of the top. Fixed header and invariant spacer prevent layout jumps; theme is now in settings. App icon stays D1.
+
+## v1.2.1 TEST
+One-hour events with explicit UTC DTSTART/DTEND and venue + street address as LOCATION, shipping preparation/navigation links in DESCRIPTION. WhatsApp adds 📊 and 🧭. Common-opponent comparison shows the latest actual result (last technical result only if no actual one), explicit normal/technical outcome badges, additional fixtures only on expansion, and recency/rank sorting. Technical fixtures are not used in professional metrics.

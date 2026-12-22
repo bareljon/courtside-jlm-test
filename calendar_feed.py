@@ -1,5 +1,5 @@
 """Stable, team-specific iCalendar feeds for the public schedule."""
-from datetime import datetime,timezone
+from datetime import datetime,timezone,timedelta
 from urllib.parse import quote,urlencode
 import hashlib
 SAFES="!'()*-._~"
@@ -18,6 +18,10 @@ def slug_for(team):
     return 'team-'+hashlib.sha256(team.encode()).hexdigest()[:12]
 def stamp(dt):
     return datetime.fromisoformat(dt).astimezone(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+def location(venue,v):
+    return v.get('label',venue)+', '+v.get('address',venue+', ירושלים')
+def end_stamp(dt):
+    return stamp((datetime.fromisoformat(dt).astimezone(timezone.utc)+timedelta(hours=1)).isoformat())
 def escape(value):
     return str(value).replace('\\','\\\\').replace('\r\n','\n').replace('\r','\n').replace('\n','\\n').replace(',','\\,').replace(';','\\;')
 def fold(line):
@@ -41,7 +45,7 @@ def make_feed(snapshot,config,team,base_url):
         if v.get('navNote'):desc+='\n'+v['navNote']
         if not v.get('verifiedAddress'):desc+='\nכתובת מדויקת של הכניסה לאולם טרם אומתה.'
         title='[בדיקה] מחזור #'+str(g['round'])+' - '+('משה"ח' if team=='משרד החוץ' else team)+' נגד '+other(g,team)
-        lines.extend(['BEGIN:VEVENT','UID:'+quote(g['id'],safe=SAFES)+'@courtside-jlm-test','DTSTAMP:'+stamp(snapshot['captured_at']),'DTSTART:'+stamp(g['datetime']),'SUMMARY:'+escape(title),'LOCATION:'+escape(v.get('label',g['venue'])+' · '+v.get('address',g['venue']+', ירושלים')),'DESCRIPTION:'+escape(desc),'URL:'+links,'STATUS:CONFIRMED'])
+        lines.extend(['BEGIN:VEVENT','UID:'+quote(g['id'],safe=SAFES)+'@courtside-jlm-test','DTSTAMP:'+stamp(snapshot['captured_at']),'DTSTART:'+stamp(g['datetime']),'DTEND:'+end_stamp(g['datetime']),'SUMMARY:'+escape(title),'LOCATION:'+escape(location(g['venue'],v)),'DESCRIPTION:'+escape(desc),'URL:'+links,'STATUS:CONFIRMED'])
         if g['status']=='pending':
             lines.extend(['BEGIN:VALARM','TRIGGER:-PT90M','ACTION:DISPLAY','DESCRIPTION:'+escape(title),'END:VALARM'])
         lines.append('END:VEVENT')
